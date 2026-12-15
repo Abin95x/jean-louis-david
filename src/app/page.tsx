@@ -287,17 +287,6 @@ export default function Home() {
         </a>
         <a href="#book" className="flex items-center justify-center bg-rose py-4 text-center text-sm font-semibold text-paper">Book</a>
       </nav>
-
-      {/* Floating WhatsApp button (sits above the mobile action bar) */}
-      <a
-        href={waGeneral}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
-        className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-paper shadow-lg shadow-ink/20 transition-transform hover:scale-105 md:right-6 md:bottom-6"
-      >
-        <WhatsAppIcon className="size-7" />
-      </a>
     </>
   );
 }
