@@ -10,6 +10,7 @@
   --color-rose: #8c2f4b;
   --color-stone: #6b6461;
   --color-line: #e7e1df;
+  --color-danger: #c8102e;
 
   --font-display: var(--font-montserrat), "Gotham", system-ui, sans-serif;
   --font-sans: var(--font-montserrat), "Gotham", system-ui, sans-serif;

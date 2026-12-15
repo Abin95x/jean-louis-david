@@ -1,7 +1,4 @@
-import { serviceOptions } from "@/lib/site";
-
-const FIELDS = ["name", "phone", "service", "date", "time"] as const;
-const MAX_LEN = 120;
+import { bookingFields, normalizePhone, readBooking, validateBooking } from "@/lib/booking";
 
 // Sheets treats values starting with these as formulas; force them to plain text.
 function asCellText(value: string) {
@@ -22,18 +19,15 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Invalid form data" }, { status: 400 });
   }
 
-  const row = new URLSearchParams();
-  for (const key of FIELDS) {
-    const value = String(input.get(key) ?? "").trim().slice(0, MAX_LEN);
-    row.set(key, asCellText(value));
+  const booking = readBooking(input);
+  const errors = validateBooking(booking);
+  if (Object.keys(errors).length) {
+    return Response.json({ ok: false, errors }, { status: 400 });
   }
+  booking.phone = `+91 ${normalizePhone(booking.phone)}`;
 
-  if (!row.get("name") || !row.get("phone") || !row.get("service")) {
-    return Response.json({ ok: false, error: "Name, phone and service are required" }, { status: 400 });
-  }
-  if (!(serviceOptions as readonly string[]).includes(String(input.get("service")))) {
-    return Response.json({ ok: false, error: "Unknown service" }, { status: 400 });
-  }
+  const row = new URLSearchParams();
+  for (const key of bookingFields) row.set(key, asCellText(booking[key]));
 
   try {
     const res = await fetch(webhook, { method: "POST", body: row, redirect: "follow" });
