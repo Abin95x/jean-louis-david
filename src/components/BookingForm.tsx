@@ -19,61 +19,46 @@ const field =
   "focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20 user-invalid:border-rose";
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
-export function BookingForm() {
-  const [sentLink, setSentLink] = useState<string | null>(null);
+type Status = { state: "idle" | "sending" | "error" } | { state: "sent"; phone: string };
 
-  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+export function BookingForm() {
+  const [status, setStatus] = useState<Status>({ state: "idle" });
+
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const date = String(data.get("date") || "");
-    const time = String(data.get("time") || "");
-    const lines = [
-      "Hello Jean Louis David Thrissur, I'd like to book an appointment.",
-      `Name: ${data.get("name")}`,
-      `Phone: ${data.get("phone")}`,
-      `Service: ${data.get("service")}`,
-      date || time ? `Preferred: ${[date, time].filter(Boolean).join(", ")}` : "",
-    ].filter(Boolean);
-    const link = whatsappLink(lines.join("\n"));
-    setSentLink(link);
-    // Open WhatsApp synchronously (popup blockers reject it after an await),
-    // then record the booking in the Google Sheet in the background.
-    window.open(link, "_blank", "noopener,noreferrer");
-    fetch("/api/booking", { method: "POST", body: data, keepalive: true })
-      .then((res) => {
-        if (!res.ok) console.error("Booking was not saved to the sheet", res.status);
-      })
-      .catch((err) => console.error("Booking was not saved to the sheet", err));
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setStatus({ state: "sending" });
+    try {
+      const res = await fetch("/api/booking", { method: "POST", body: data });
+      if (!res.ok) throw new Error(`Booking request failed: ${res.status}`);
+      form.reset();
+      setStatus({ state: "sent", phone: String(data.get("phone")) });
+    } catch (err) {
+      console.error(err);
+      setStatus({ state: "error" });
+    }
   }
 
-  if (sentLink) {
+  if (status.state === "sent") {
     return (
       <div className="rounded-lg bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(46_26_36/0.6)] sm:p-9" role="status">
-        <h2 className="font-display text-2xl sm:text-3xl">Almost done</h2>
+        <h2 className="font-display text-2xl sm:text-3xl">Request received</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-stone">
-          Your booking request is ready in WhatsApp. Send the message there and our team will
-          confirm your slot.
+          Thank you. Our team will contact you on {status.phone} to confirm your slot.
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <a
-            href={sentLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex rounded-md bg-rose px-5 py-3 text-sm font-semibold text-paper hover:bg-plum"
-          >
-            Open WhatsApp again
-          </a>
-          <button
-            type="button"
-            onClick={() => setSentLink(null)}
-            className="text-sm font-medium text-stone underline underline-offset-4 hover:text-ink"
-          >
-            Edit details
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setStatus({ state: "idle" })}
+          className="mt-6 text-sm font-medium text-stone underline underline-offset-4 hover:text-ink"
+        >
+          Book another appointment
+        </button>
       </div>
     );
   }
+
+  const sending = status.state === "sending";
 
   return (
     <form
@@ -132,14 +117,30 @@ export function BookingForm() {
         </fieldset>
       </div>
 
+      {status.state === "error" && (
+        <p role="alert" className="mt-6 rounded-md bg-blush px-4 py-3 text-sm leading-relaxed text-plum">
+          Your request could not be sent. Try again, or{" "}
+          <a
+            href={whatsappLink("Hello Jean Louis David Thrissur, I'd like to book an appointment.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-2"
+          >
+            message us on WhatsApp
+          </a>
+          .
+        </p>
+      )}
+
       <button
         type="submit"
-        className="mt-6 w-full rounded-md bg-rose px-5 py-3.5 text-base sm:mt-7 font-semibold text-paper transition-colors hover:bg-plum"
+        disabled={sending}
+        className="mt-6 w-full rounded-md bg-rose px-5 py-3.5 text-base sm:mt-7 font-semibold text-paper transition-colors hover:bg-plum disabled:cursor-wait disabled:opacity-70"
       >
-        Request appointment
+        {sending ? "Sending…" : "Request appointment"}
       </button>
       <p className="mt-3 text-xs leading-relaxed text-stone">
-        Your request opens in WhatsApp. We only use your details to confirm this booking.
+        We only use your details to confirm this booking.
       </p>
     </form>
   );
