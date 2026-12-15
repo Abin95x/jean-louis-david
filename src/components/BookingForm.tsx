@@ -60,6 +60,12 @@ export function BookingForm() {
   // Once a field shows an error, re-check it as the user fixes it.
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     const name = e.currentTarget.name as BookingField;
+    if (name === "phone") {
+      // Digits only. A pasted "+91 98765 43210" or "098765…" becomes the 10-digit number.
+      const el = e.currentTarget;
+      const cleaned = normalizePhone(el.value).slice(0, 10);
+      if (el.value !== cleaned) el.value = cleaned;
+    }
     const v = values(e.currentTarget.form!);
     const isSelect = e.currentTarget.tagName === "SELECT" || e.currentTarget.type === "date";
     if (errors[name] || isSelect) setFieldError(name, validateField(name, v));
@@ -176,7 +182,7 @@ export function BookingForm() {
               required
               inputMode="numeric"
               autoComplete="tel-national"
-              maxLength={16}
+              pattern="[0-9]*"
               placeholder="98765 43210"
               style={{ outline: "none" }} // the wrapper shows the focus ring
               className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-base text-ink placeholder:text-stone/70"

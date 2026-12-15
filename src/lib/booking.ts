@@ -55,6 +55,7 @@ export function validateField(field: BookingField, v: BookingInput, now = new Da
       return;
     case "phone": {
       if (!value) return "Enter your mobile number.";
+      if (/[^\d\s+()-]/.test(value)) return "Use numbers only.";
       const digits = normalizePhone(value);
       if (digits.length !== 10) return "Enter a 10-digit mobile number.";
       if (!/^[6-9]/.test(digits)) return "Mobile numbers start with 6, 7, 8 or 9.";
