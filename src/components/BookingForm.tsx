@@ -15,7 +15,7 @@ function todayISO() {
 }
 
 const field =
-  "w-full rounded-md border border-line bg-paper px-3.5 py-3 text-[15px] text-ink placeholder:text-stone/70 " +
+  "w-full rounded-md border border-line bg-paper min-h-12 px-3.5 py-3 text-base text-ink placeholder:text-stone/70 " +
   "focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20 user-invalid:border-rose";
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
@@ -41,27 +41,29 @@ export function BookingForm() {
 
   if (sentLink) {
     return (
-      <div className="rounded-lg bg-paper p-7 text-ink shadow-[0_24px_60px_-30px_rgb(46_26_36/0.6)] sm:p-9" role="status">
-        <h2 className="font-display text-3xl">Almost done</h2>
+      <div className="rounded-lg bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(46_26_36/0.6)] sm:p-9" role="status">
+        <h2 className="font-display text-2xl sm:text-3xl">Almost done</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-stone">
           Your booking request is ready in WhatsApp. Send the message there and our team will
           confirm your slot.
         </p>
-        <a
-          href={sentLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex rounded-md bg-rose px-5 py-3 text-sm font-semibold text-paper hover:bg-plum"
-        >
-          Open WhatsApp again
-        </a>
-        <button
-          type="button"
-          onClick={() => setSentLink(null)}
-          className="ml-4 text-sm font-medium text-stone underline underline-offset-4 hover:text-ink"
-        >
-          Edit details
-        </button>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <a
+            href={sentLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-md bg-rose px-5 py-3 text-sm font-semibold text-paper hover:bg-plum"
+          >
+            Open WhatsApp again
+          </a>
+          <button
+            type="button"
+            onClick={() => setSentLink(null)}
+            className="text-sm font-medium text-stone underline underline-offset-4 hover:text-ink"
+          >
+            Edit details
+          </button>
+        </div>
       </div>
     );
   }
@@ -69,10 +71,10 @@ export function BookingForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-lg bg-paper p-7 text-ink shadow-[0_24px_60px_-30px_rgb(46_26_36/0.6)] sm:p-9"
+      className="rounded-lg bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(46_26_36/0.6)] sm:p-9"
       aria-labelledby="book-title"
     >
-      <h2 id="book-title" className="font-display text-3xl leading-tight">
+      <h2 id="book-title" className="font-display text-2xl leading-tight sm:text-3xl">
         Book your appointment
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-stone">
@@ -109,10 +111,10 @@ export function BookingForm() {
             ))}
           </select>
         </div>
-        <fieldset className="grid grid-cols-2 gap-3">
+        <fieldset className="grid gap-3 min-[400px]:grid-cols-2">
           <legend className={label}>Preferred date and time</legend>
           <label className="sr-only" htmlFor="date">Date</label>
-          <input id="date" name="date" type="date" onFocus={(e) => (e.currentTarget.min = todayISO())} className={field} />
+          <input id="date" name="date" type="date" onFocus={(e) => (e.currentTarget.min = todayISO())} className={`${field} min-w-0 appearance-none`} />
           <label className="sr-only" htmlFor="time">Time</label>
           <select id="time" name="time" defaultValue="" className={field}>
             <option value="">Any time</option>
@@ -125,7 +127,7 @@ export function BookingForm() {
 
       <button
         type="submit"
-        className="mt-7 w-full rounded-md bg-rose px-5 py-3.5 text-[15px] font-semibold text-paper transition-colors hover:bg-plum"
+        className="mt-6 w-full rounded-md bg-rose px-5 py-3.5 text-base sm:mt-7 font-semibold text-paper transition-colors hover:bg-plum"
       >
         Request appointment
       </button>

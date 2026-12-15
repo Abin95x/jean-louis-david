@@ -14,17 +14,17 @@ const waGeneral = whatsappLink("Hello Jean Louis David Thrissur, I'd like to boo
 
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const btnPrimary =
-  "inline-flex items-center justify-center rounded-md bg-rose px-5 py-3 text-[15px] font-semibold text-paper transition-colors hover:bg-plum";
+  "inline-flex items-center justify-center rounded-md bg-rose px-5 py-3 text-base font-semibold text-paper transition-colors hover:bg-plum";
 const btnLight =
-  "inline-flex items-center justify-center rounded-md border border-blush/40 px-5 py-3 text-[15px] font-semibold text-blush transition-colors hover:bg-blush hover:text-plum";
+  "inline-flex items-center justify-center rounded-md border border-blush/40 px-5 py-3 text-base font-semibold text-blush transition-colors hover:bg-blush hover:text-plum";
 
 function Wordmark({ light = false }: { light?: boolean }) {
   return (
-    <span className="flex flex-col leading-none">
-      <span className={`font-display text-xl tracking-tight sm:text-2xl ${light ? "text-paper" : "text-ink"}`}>
+    <span className="flex flex-col whitespace-nowrap leading-none">
+      <span className={`font-display text-lg tracking-tight sm:text-2xl ${light ? "text-paper" : "text-ink"}`}>
         Jean Louis David
       </span>
-      <span className={`mt-1 text-xs ${light ? "text-blush" : "text-stone"}`}>Paris, in Thrissur</span>
+      <span className={`mt-1 text-[11px] sm:text-xs ${light ? "text-blush" : "text-stone"}`}>Paris, in Thrissur</span>
     </span>
   );
 }
@@ -41,15 +41,17 @@ export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
-        <div className={`${container} flex h-18 items-center justify-between`}>
+        <div className={`${container} flex h-16 items-center justify-between gap-4 sm:h-18`}>
           <a href="#top" aria-label="Jean Louis David Thrissur, home">
             <Wordmark />
           </a>
-          <nav aria-label="Main" className="flex items-center gap-6">
+          <nav aria-label="Main" className="flex shrink-0 items-center gap-6">
             <a href="#services" className="hidden text-sm font-medium text-stone hover:text-ink md:inline">Services</a>
             <a href="#reviews" className="hidden text-sm font-medium text-stone hover:text-ink md:inline">Reviews</a>
             <a href="#visit" className="hidden text-sm font-medium text-stone hover:text-ink md:inline">Visit us</a>
-            <a href="#book" className={`${btnPrimary} px-4 py-2.5 text-sm`}>Book appointment</a>
+            <a href="#book" className={`${btnPrimary} px-4 py-2 text-sm sm:py-2.5`}>
+              Book<span className="hidden sm:inline">&nbsp;appointment</span>
+            </a>
           </nav>
         </div>
       </header>
@@ -63,27 +65,27 @@ export default function Home() {
           >
             JLD
           </div>
-          <div className={`${container} relative grid gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-24`}>
+          <div className={`${container} relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-24`}>
             <div>
               <p className="text-sm text-blush">Aswini Junction, Thrissur</p>
-              <h1 className="mt-5 max-w-[14ch] font-display text-[clamp(2.75rem,6.5vw,5.75rem)] leading-[1.02] tracking-tight">
+              <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(2.4rem,9vw,5.75rem)] sm:mt-5 leading-[1.02] tracking-tight">
                 Looking for the best salon in Thrissur?
               </h1>
-              <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-blush/90">
+              <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-blush/90 sm:mt-7 sm:text-lg">
                 Expert stylists, premium products and a Paris-inspired experience at Aswini Junction.
                 Book your slot today.
               </p>
-              <div className="mt-9 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
                 <a href={waGeneral} target="_blank" rel="noopener noreferrer" className={`${btnLight} gap-2`}>
                   <WhatsAppIcon /> Message us on WhatsApp
                 </a>
                 <a href={site.phoneHref} className={btnLight}>Call {site.phoneDisplay}</a>
               </div>
-              <p className="mt-8 text-sm text-blush/80">
+              <p className="mt-6 text-sm text-blush/80 sm:mt-8">
                 Open daily, 10 AM to 9 PM. Until 9:30 PM Friday to Sunday.
               </p>
             </div>
-            <div id="book" className="scroll-mt-24">
+            <div id="book" className="scroll-mt-20 sm:scroll-mt-24">
               <BookingForm />
             </div>
           </div>
@@ -95,9 +97,9 @@ export default function Home() {
             {trust.map((t, i) => (
               <li
                 key={t.title}
-                className={`py-7 pr-4 sm:py-9 ${i % 2 === 1 ? "pl-4 sm:pl-6" : ""} ${i > 0 ? "lg:border-l lg:border-blush-deep lg:pl-6" : ""} ${i % 2 === 1 ? "border-l border-blush-deep" : ""}`}
+                className={`py-6 pr-3 sm:py-9 sm:pr-4 ${i % 2 === 1 ? "pl-4 sm:pl-6" : ""} ${i > 0 ? "lg:border-l lg:border-blush-deep lg:pl-6" : ""} ${i % 2 === 1 ? "border-l border-blush-deep" : ""}`}
               >
-                <p className="font-display text-xl text-plum sm:text-2xl">{t.title}</p>
+                <p className="font-display text-lg leading-tight text-plum sm:text-2xl">{t.title}</p>
                 <p className="mt-1.5 text-sm leading-snug text-plum-soft">{t.body}</p>
               </li>
             ))}
@@ -105,25 +107,25 @@ export default function Home() {
         </section>
 
         {/* Services */}
-        <section id="services" className="py-20 lg:py-28">
+        <section id="services" className="py-14 sm:py-20 lg:py-28">
           <div className={container}>
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-rose">Our signature services</p>
               <h2 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
                 Expert care for hair, skin and style
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-stone">
+              <p className="mt-4 text-base leading-relaxed text-stone sm:mt-5 sm:text-lg">
                 Every visit starts with a consultation, so the result suits your hair, face and lifestyle.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1fr_0.9fr] lg:gap-10">
+            <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-12 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr] lg:gap-10">
               {serviceGroups.map((g) => (
                 <div key={g.title}>
-                  <h3 className="border-b border-ink pb-4 font-display text-3xl">{g.title}</h3>
+                  <h3 className="border-b border-ink pb-3 font-display text-2xl sm:pb-4 sm:text-3xl">{g.title}</h3>
                   <ul>
                     {g.items.map((item) => (
-                      <li key={item} className="border-b border-line py-4 text-[16px] leading-snug">
+                      <li key={item} className="border-b border-line py-3.5 text-base leading-snug sm:py-4">
                         {item}
                       </li>
                     ))}
@@ -131,15 +133,15 @@ export default function Home() {
                 </div>
               ))}
 
-              <aside className="flex flex-col justify-between rounded-lg bg-plum p-8 text-paper">
+              <aside className="flex flex-col justify-between rounded-lg bg-plum p-6 text-paper sm:p-8 md:col-span-2 lg:col-span-1">
                 <div>
                   <p className="text-sm text-blush">Featured offer</p>
-                  <h3 className="mt-3 font-display text-3xl leading-tight">{offer.title}</h3>
+                  <h3 className="mt-3 font-display text-2xl leading-tight sm:text-3xl">{offer.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-blush/85">{offer.note}</p>
                 </div>
-                <div className="mt-10">
-                  <p className="font-display text-6xl">{offer.price}</p>
-                  <a href="#book" className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-blush px-5 py-3 text-[15px] font-semibold text-plum transition-colors hover:bg-paper">
+                <div className="mt-8 sm:mt-10">
+                  <p className="font-display text-5xl sm:text-6xl">{offer.price}</p>
+                  <a href="#book" className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-blush px-5 py-3 text-base font-semibold text-plum transition-colors hover:bg-paper">
                     Book this package
                   </a>
                 </div>
@@ -149,15 +151,15 @@ export default function Home() {
         </section>
 
         {/* Why choose us */}
-        <section className="border-y border-line bg-[#faf5f3] py-20 lg:py-24">
+        <section className="border-y border-line bg-[#faf5f3] py-14 sm:py-20 lg:py-24">
           <div className={container}>
             <h2 className="max-w-xl font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
               Why clients choose us
             </h2>
-            <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid gap-8 sm:mt-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
               {reasons.map((r) => (
                 <div key={r.title}>
-                  <h3 className="font-display text-2xl">{r.title}</h3>
+                  <h3 className="font-display text-xl sm:text-2xl">{r.title}</h3>
                   <p className="mt-2 leading-relaxed text-stone">{r.body}</p>
                 </div>
               ))}
@@ -166,18 +168,18 @@ export default function Home() {
         </section>
 
         {/* How it works */}
-        <section className="py-20 lg:py-28">
+        <section className="py-14 sm:py-20 lg:py-28">
           <div className={container}>
             <h2 className="max-w-xl font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
               How it works
             </h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            <ol className="mt-8 grid gap-8 sm:mt-12 sm:gap-10 md:grid-cols-3 md:gap-8">
               {steps.map((s, i) => (
-                <li key={s.title} className="border-t border-ink pt-6">
-                  <span className="font-display text-7xl leading-none text-rose" aria-hidden="true">
+                <li key={s.title} className="border-t border-ink pt-5 sm:pt-6">
+                  <span className="font-display text-5xl leading-none text-rose sm:text-7xl" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <h3 className="mt-5 font-display text-3xl">{s.title}</h3>
+                  <h3 className="mt-4 font-display text-2xl sm:mt-5 sm:text-3xl">{s.title}</h3>
                   <p className="mt-2 max-w-[34ch] leading-relaxed text-stone">{s.body}</p>
                 </li>
               ))}
@@ -186,24 +188,24 @@ export default function Home() {
         </section>
 
         {/* Reviews */}
-        <section id="reviews" className="bg-blush py-20 lg:py-28">
-          <div className={`${container} grid gap-14 lg:grid-cols-[0.8fr_1.2fr]`}>
+        <section id="reviews" className="bg-blush py-14 sm:py-20 lg:py-28">
+          <div className={`${container} grid gap-10 sm:gap-14 lg:grid-cols-[0.8fr_1.2fr]`}>
             <div>
               <p className="text-sm font-semibold text-rose">Client reviews</p>
               <h2 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight text-plum">
                 What our clients say
               </h2>
-              <p className="mt-8 flex items-baseline gap-3 text-plum">
-                <span className="font-display text-7xl">{site.rating.value}</span>
+              <p className="mt-6 flex items-baseline gap-3 text-plum sm:mt-8">
+                <span className="font-display text-6xl sm:text-7xl">{site.rating.value}</span>
                 <span className="text-plum-soft">
                   out of 5, rated by {site.rating.count} clients
                 </span>
               </p>
             </div>
-            <div className="grid gap-10">
+            <div className="grid gap-8 sm:gap-10">
               {reviews.map((r) => (
-                <figure key={r.name} className="border-l-2 border-rose pl-6 sm:pl-8">
-                  <blockquote className="font-display text-2xl italic leading-snug text-plum sm:text-3xl">
+                <figure key={r.name} className="border-l-2 border-rose pl-5 sm:pl-8">
+                  <blockquote className="font-display text-xl italic leading-snug text-plum sm:text-3xl">
                     “{r.text}”
                   </blockquote>
                   <figcaption className="mt-4 text-sm font-semibold text-plum-soft">{r.name}</figcaption>
@@ -214,13 +216,13 @@ export default function Home() {
         </section>
 
         {/* Closing call to action */}
-        <section className="bg-plum py-20 text-paper lg:py-24">
-          <div className={`${container} flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end`}>
-            <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] tracking-tight">
+        <section className="bg-plum py-14 text-paper sm:py-20 lg:py-24">
+          <div className={`${container} flex flex-col items-stretch justify-between gap-8 sm:items-start sm:gap-10 lg:flex-row lg:items-end`}>
+            <h2 className="max-w-[16ch] font-display text-[clamp(2.25rem,8vw,4.5rem)] leading-[1.03] tracking-tight">
               Your chair is ready at Aswini Junction
             </h2>
-            <div className="flex flex-wrap gap-3">
-              <a href="#book" className="inline-flex items-center justify-center rounded-md bg-blush px-6 py-3.5 text-[15px] font-semibold text-plum transition-colors hover:bg-paper">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#book" className="inline-flex items-center justify-center rounded-md bg-blush px-6 py-3.5 text-base font-semibold text-plum transition-colors hover:bg-paper">
                 Book appointment
               </a>
               <a href={waGeneral} target="_blank" rel="noopener noreferrer" className={`${btnLight} gap-2`}>
@@ -231,15 +233,15 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="visit" className="bg-ink pb-28 pt-16 text-paper md:pb-12">
-        <div className={`${container} grid gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]`}>
-          <div>
+      <footer id="visit" className="bg-ink pb-[calc(6rem+env(safe-area-inset-bottom))] pt-14 text-paper sm:pt-16 md:pb-12">
+        <div className={`${container} grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.2fr_1fr_1fr_1fr] md:gap-12`}>
+          <div className="col-span-2 md:col-span-1">
             <Wordmark light />
             <p className="mt-5 max-w-[32ch] text-sm leading-relaxed text-paper/65">
               Hair, skin, nails and makeup for everyone, in a Paris-inspired salon.
             </p>
           </div>
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="text-sm font-semibold text-blush">Visit</h2>
             <address className="mt-3 text-sm not-italic leading-relaxed text-paper/80">
               {site.address.line1}
@@ -269,7 +271,7 @@ export default function Home() {
             </ul>
           </div>
         </div>
-        <p className={`${container} mt-14 text-xs text-paper/45`}>
+        <p className={`${container} mt-12 text-xs text-paper/45 sm:mt-14`}>
           © {site.name} {site.branch}. All rights reserved.
         </p>
       </footer>
@@ -277,14 +279,25 @@ export default function Home() {
       {/* Mobile action bar */}
       <nav
         aria-label="Quick actions"
-        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line bg-paper md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <a href={site.phoneHref} className="py-4 text-center text-sm font-semibold text-ink">Call</a>
+        <a href={site.phoneHref} className="flex items-center justify-center py-4 text-center text-sm font-semibold text-ink">Call</a>
         <a href={waGeneral} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 border-x border-line py-4 text-sm font-semibold text-ink">
           <WhatsAppIcon className="size-4" /> WhatsApp
         </a>
-        <a href="#book" className="bg-rose py-4 text-center text-sm font-semibold text-paper">Book</a>
+        <a href="#book" className="flex items-center justify-center bg-rose py-4 text-center text-sm font-semibold text-paper">Book</a>
       </nav>
+
+      {/* Floating WhatsApp button (sits above the mobile action bar) */}
+      <a
+        href={waGeneral}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-paper shadow-lg shadow-ink/20 transition-transform hover:scale-105 md:right-6 md:bottom-6"
+      >
+        <WhatsAppIcon className="size-7" />
+      </a>
     </>
   );
 }
