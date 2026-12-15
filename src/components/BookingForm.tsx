@@ -121,7 +121,6 @@ export function BookingForm() {
   }
 
   const sending = status.state === "sending";
-  const today = isoDateInIndia();
 
   const cls = (name: BookingField, extra = "") => `${fieldBase} ${errors[name] ? fieldBad : fieldOk} ${extra}`;
   const a11y = (name: BookingField) => ({
@@ -202,8 +201,12 @@ export function BookingForm() {
             <input
               {...a11y("date")}
               type="date"
-              min={today}
-              max={plusDays(today, MAX_DAYS_AHEAD)}
+              onFocus={(e) => {
+                // Set limits on focus, not during render: "today" must come from the visitor's clock.
+                const today = isoDateInIndia();
+                e.currentTarget.min = today;
+                e.currentTarget.max = plusDays(today, MAX_DAYS_AHEAD);
+              }}
               className={cls("date", "min-w-0 appearance-none")}
             />
             {errorText("date")}
