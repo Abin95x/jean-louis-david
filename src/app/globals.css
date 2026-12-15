@@ -11,8 +11,8 @@
   --color-stone: #6b6461;
   --color-line: #e7e1df;
 
-  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", serif;
-  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Gotham", system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), "Gotham", system-ui, sans-serif;
 }
 
 html {
@@ -35,4 +35,9 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-rose);
   outline-offset: 3px;
+}
+
+/* Headings: Gotham-style weight */
+.font-display {
+  font-weight: 600;
 }

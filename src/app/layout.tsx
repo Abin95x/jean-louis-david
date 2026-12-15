@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+// Montserrat stands in for Gotham (licensed). To switch to real Gotham later,
+// load the licensed files with next/font/local using the same variable name.
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
   style: ["normal", "italic"],
-});
-
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +42,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${bodoni.variable} ${hanken.variable} antialiased`}>
+    <html lang="en-IN" className={`${montserrat.variable} antialiased`}>
       <body className="min-h-dvh">
         {children}
         <script
