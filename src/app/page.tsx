@@ -329,6 +329,33 @@ export default function Home() {
             </ul>
           </div>
         </div>
+        <div className={`${container} mt-12 sm:mt-14`}>
+          <div className="relative h-56 overflow-hidden rounded-lg bg-plum-soft sm:h-72">
+            <iframe
+              src={site.mapsEmbedUrl}
+              title={`Map showing ${site.name} ${site.branch}, ${site.address.line1}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 size-full border-0"
+            />
+            <a
+              href={site.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group absolute inset-0 flex items-end p-4 sm:p-5"
+            >
+              <span className="inline-flex items-center gap-2 rounded-md bg-paper px-4 py-2.5 text-sm font-semibold text-ink shadow-lg transition-colors group-hover:bg-blush">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 text-rose" fill="currentColor">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                </svg>
+                Open in Google Maps
+                <span className="sr-only">(opens in a new tab)</span>
+              </span>
+            </a>
+          </div>
+        </div>
         <p className={`${container} mt-12 text-xs text-paper/45 sm:mt-14`}>
           © {site.name} {site.branch}. All rights reserved.
         </p>

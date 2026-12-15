@@ -1,21 +1,23 @@
 // Everything the salon may need to change lives here.
-// TODO before launch: replace the placeholder phone / WhatsApp numbers and confirm every item marked "verify".
+// TODO before launch: confirm every item marked "verify".
 
 export const site = {
   name: "Jean Louis David",
   branch: "Thrissur",
   url: "https://jeanlouisdavidthrissur.com", // TODO: real domain
-  phoneDisplay: "+91 00000 00000", // TODO: real number
-  phoneHref: "tel:+910000000000", // TODO: real number
-  whatsappNumber: "910000000000", // TODO: real WhatsApp number, digits only with country code
+  phoneDisplay: "+91 74777 79993",
+  phoneHref: "tel:+917477779993",
+  whatsappNumber: "917477779993", // digits only, with country code
   address: {
     line1: "Aswini Junction, Patturaikkal Road",
     city: "Thrissur",
     region: "Kerala",
     country: "IN",
   },
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Jean+Louis+David+Aswini+Junction+Thrissur",
+  mapsUrl: "https://maps.app.goo.gl/F4dpeww7RJGuXSTT8",
+  // Preview shown on the page; clicking it opens mapsUrl.
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Jean+Louis+David,+Aswini+Junction,+Patturaikkal+Road,+Thrissur&z=16&output=embed",
   hours: [
     { days: "Monday to Thursday", time: "10 AM – 9 PM" },
     { days: "Friday to Sunday", time: "10 AM – 9:30 PM" },
