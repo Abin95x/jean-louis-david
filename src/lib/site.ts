@@ -42,9 +42,10 @@ export const trust = [
   { title: "Easy to find", body: "Aswini Junction, Patturaikkal Rd, Thrissur" },
 ];
 
-export const serviceGroups = [
+export const serviceGroups: { title: string; icon: "scissors" | "sparkles"; items: string[] }[] = [
   {
     title: "Hair",
+    icon: "scissors",
     items: [
       "Precision haircuts and styling",
       "Global colour, highlights and balayage",
@@ -54,6 +55,7 @@ export const serviceGroups = [
   },
   {
     title: "Beauty & grooming",
+    icon: "sparkles",
     items: [
       "Facials, D-Tan and skincare treatments",
       "Makeup for weddings and parties",

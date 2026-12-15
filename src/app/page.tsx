@@ -37,6 +37,37 @@ function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
+function ServiceIcon({ name, className = "size-6" }: { name: "scissors" | "sparkles"; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === "scissors" ? (
+        <>
+          <circle cx="6" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+          <path d="M8.12 8.12 12 12" />
+          <path d="M20 4 8.12 15.88" />
+          <path d="M14.8 14.8 20 20" />
+        </>
+      ) : (
+        <>
+          <path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z" />
+          <path d="M20 3v4" />
+          <path d="M22 5h-4" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -59,12 +90,6 @@ export default function Home() {
       <main id="top">
         {/* Hero with booking form */}
         <section className="relative overflow-hidden bg-plum text-paper">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-24 top-1/2 hidden -translate-y-1/2 select-none font-display text-[28rem] italic leading-none text-plum-soft/50 lg:block"
-          >
-            JLD
-          </div>
           <div className={`${container} relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-24`}>
             <div>
               <p className="text-sm text-blush">Aswini Junction, Thrissur</p>
@@ -109,27 +134,64 @@ export default function Home() {
         {/* Services */}
         <section id="services" className="py-14 sm:py-20 lg:py-28">
           <div className={container}>
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-rose">Our signature services</p>
-              <h2 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
-                Expert care for hair, skin and style
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-stone sm:mt-5 sm:text-lg">
-                Every visit starts with a consultation, so the result suits your hair, face and lifestyle.
-              </p>
+            <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+              <div>
+                <p className="text-sm font-semibold text-rose">Our signature services</p>
+                <h2 className="mt-3 max-w-[16ch] font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
+                  Expert care for hair, skin and style
+                </h2>
+              </div>
+              <div className="lg:border-l lg:border-line lg:pb-2 lg:pl-10">
+                <p className="max-w-[46ch] text-base leading-relaxed text-stone sm:text-lg">
+                  Every visit starts with a consultation, so the result suits your hair, face and lifestyle.
+                </p>
+                <a
+                  href={waGeneral}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-rose underline-offset-4 hover:underline"
+                >
+                  <WhatsAppIcon className="size-5" /> Not sure what to book? Ask a stylist
+                </a>
+              </div>
             </div>
 
-            <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-12 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr] lg:gap-10">
+            <div className="mt-10 grid gap-5 sm:mt-14 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr] lg:gap-6">
               {serviceGroups.map((g) => (
-                <div key={g.title}>
-                  <h3 className="border-b border-ink pb-3 font-display text-2xl sm:pb-4 sm:text-3xl">{g.title}</h3>
-                  <ul>
+                <div key={g.title} className="flex flex-col rounded-lg bg-[#faf5f3] p-6 sm:p-8">
+                  <div className="flex items-center gap-4 border-b border-blush-deep pb-5">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-plum text-blush">
+                      <ServiceIcon name={g.icon} />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-2xl leading-tight sm:text-[1.75rem]">{g.title}</h3>
+                      <p className="mt-0.5 text-sm text-stone">{g.items.length} services</p>
+                    </div>
+                  </div>
+                  <ul className="flex-1">
                     {g.items.map((item) => (
-                      <li key={item} className="border-b border-line py-3.5 text-base leading-snug sm:py-4">
-                        {item}
+                      <li key={item}>
+                        <a
+                          href={whatsappLink(`Hello Jean Louis David Thrissur, I'd like to know more about: ${item}`)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between gap-4 border-b border-line py-4 text-base leading-snug transition-colors hover:text-rose"
+                        >
+                          <span>{item}</span>
+                          <WhatsAppIcon className="size-4 shrink-0 text-stone/50 transition-colors group-hover:text-rose" />
+                          <span className="sr-only">, ask on WhatsApp (opens in a new tab)</span>
+                        </a>
                       </li>
                     ))}
                   </ul>
+                  <a
+                    href={whatsappLink(`Hello Jean Louis David Thrissur, could you share prices for ${g.title.toLowerCase()} services?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 text-sm font-semibold text-plum underline decoration-blush-deep decoration-2 underline-offset-4 hover:decoration-rose"
+                  >
+                    Ask for {g.title.toLowerCase()} prices
+                  </a>
                 </div>
               ))}
 

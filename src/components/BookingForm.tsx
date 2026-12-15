@@ -36,7 +36,14 @@ export function BookingForm() {
     ].filter(Boolean);
     const link = whatsappLink(lines.join("\n"));
     setSentLink(link);
+    // Open WhatsApp synchronously (popup blockers reject it after an await),
+    // then record the booking in the Google Sheet in the background.
     window.open(link, "_blank", "noopener,noreferrer");
+    fetch("/api/booking", { method: "POST", body: data, keepalive: true })
+      .then((res) => {
+        if (!res.ok) console.error("Booking was not saved to the sheet", res.status);
+      })
+      .catch((err) => console.error("Booking was not saved to the sheet", err));
   }
 
   if (sentLink) {
