@@ -267,19 +267,26 @@ export default function Home() {
         </section>
 
         {/* Closing call to action */}
-        <section className="bg-plum py-14 text-paper sm:py-20 lg:py-24">
-          <div className={`${container} flex flex-col items-stretch justify-between gap-8 sm:items-start sm:gap-10 lg:flex-row lg:items-end`}>
-            <h2 className="max-w-[16ch] font-display text-[clamp(2.25rem,8vw,4.5rem)] leading-[1.03] tracking-tight">
+        <section className="bg-plum py-16 text-paper sm:py-24 lg:py-32">
+          <div className={`${container} flex flex-col items-center text-center`}>
+            <h2 className="max-w-[18ch] font-display text-[clamp(2.25rem,7vw,5rem)] leading-[1.03] tracking-tight">
               Your chair is ready at Aswini Junction
             </h2>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#book" className="inline-flex items-center justify-center rounded-md bg-blush px-6 py-3.5 text-base font-semibold text-plum transition-colors hover:bg-paper">
+            <span aria-hidden="true" className="mt-7 h-px w-16 bg-blush/50 sm:mt-9" />
+            <p className="mt-7 max-w-[46ch] text-base leading-relaxed text-blush/85 sm:mt-9 sm:text-lg">
+              Pick a service and a time that suits you. Our team will contact you to confirm your slot.
+            </p>
+            <div className="mt-9 flex w-full flex-col gap-3 sm:mt-11 sm:w-auto sm:flex-row">
+              <a href="#book" className="inline-flex items-center justify-center rounded-md bg-blush px-7 py-3.5 text-base font-semibold text-plum transition-colors hover:bg-paper">
                 Book appointment
               </a>
-              <a href={waGeneral} target="_blank" rel="noopener noreferrer" className={`${btnLight} gap-2`}>
+              <a href={waGeneral} target="_blank" rel="noopener noreferrer" className={`${btnLight} gap-2 px-7`}>
                 <WhatsAppIcon /> WhatsApp
               </a>
             </div>
+            <p className="mt-8 text-sm text-blush/70">
+              Open daily, 10 AM to 9 PM. Until 9:30 PM Friday to Sunday.
+            </p>
           </div>
         </section>
       </main>
