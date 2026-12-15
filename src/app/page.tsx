@@ -170,27 +170,16 @@ export default function Home() {
                   </div>
                   <ul className="flex-1">
                     {g.items.map((item) => (
-                      <li key={item}>
-                        <a
-                          href={whatsappLink(`Hello Jean Louis David Thrissur, I'd like to know more about: ${item}`)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-center justify-between gap-4 border-b border-line py-4 text-base leading-snug transition-colors hover:text-rose"
-                        >
-                          <span>{item}</span>
-                          <WhatsAppIcon className="size-4 shrink-0 text-stone/50 transition-colors group-hover:text-rose" />
-                          <span className="sr-only">, ask on WhatsApp (opens in a new tab)</span>
-                        </a>
+                      <li key={item} className="border-b border-line py-4 text-base leading-snug">
+                        {item}
                       </li>
                     ))}
                   </ul>
                   <a
-                    href={whatsappLink(`Hello Jean Louis David Thrissur, could you share prices for ${g.title.toLowerCase()} services?`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 text-sm font-semibold text-plum underline decoration-blush-deep decoration-2 underline-offset-4 hover:decoration-rose"
+                    href="#book"
+                    className="mt-6 self-start text-sm font-semibold text-plum underline decoration-blush-deep decoration-2 underline-offset-4 hover:decoration-rose"
                   >
-                    Ask for {g.title.toLowerCase()} prices
+                    Book a {g.title === "Hair" ? "hair" : "beauty"} appointment
                   </a>
                 </div>
               ))}
