@@ -347,12 +347,9 @@ export default function Home() {
       {/* Mobile action bar */}
       <nav
         aria-label="Quick actions"
-        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <a href={site.phoneHref} className="flex items-center justify-center py-4 text-center text-sm font-semibold text-ink">Call</a>
-        <a href={waGeneral} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 border-x border-line py-4 text-sm font-semibold text-ink">
-          <WhatsAppIcon className="size-4" /> WhatsApp
-        </a>
         <a href="#book" className="flex items-center justify-center bg-ink py-4 text-center text-sm font-semibold text-gold">Book</a>
       </nav>
     </>
