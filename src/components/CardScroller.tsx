@@ -42,7 +42,7 @@ export function CardScroller({ children }: { children: ReactNode }) {
         type="button"
         onClick={step}
         aria-label={atEnd ? "Show previous services" : "Show more services"}
-        className={`absolute top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-gold shadow-lg transition-[left,right] md:hidden ${
+        className={`absolute top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-gold shadow-lg md:hidden ${
           atEnd ? "-left-2" : "-right-2"
         }`}
       >

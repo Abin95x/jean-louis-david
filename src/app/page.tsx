@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BookingForm } from "@/components/BookingForm";
+import { CardScroller } from "@/components/CardScroller";
 import {
   reasons,
   reviews,
@@ -155,7 +156,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:mt-14 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6">
+            <CardScroller>
               {serviceGroups.map((g) => (
                 <div key={g.title} className="flex w-[85%] shrink-0 snap-start flex-col rounded-lg bg-ivory p-6 sm:w-[70%] sm:p-8 md:w-auto">
                   <div className="flex items-center gap-4 border-b border-champagne-deep pb-5">
@@ -182,7 +183,7 @@ export default function Home() {
                   </a>
                 </div>
               ))}
-            </div>
+            </CardScroller>
           </div>
         </section>
 
