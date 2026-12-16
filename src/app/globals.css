@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 @theme {
+  /* Black and gold, taken from the logo. */
   --color-ink: #000000;
   --color-paper: #ffffff;
-  --color-plum: #2e1a24;
-  --color-plum-soft: #4a2f3c;
-  --color-blush: #f2dcd6;
-  --color-blush-deep: #e6c3ba;
-  --color-rose: #8c2f4b;
-  --color-stone: #6b6461;
-  --color-line: #e7e1df;
+  --color-onyx-soft: #1c1913;
+  --color-gold: #c6a15b;
+  --color-gold-deep: #7d5e24;
+  --color-champagne: #f3ead8;
+  --color-champagne-deep: #e2d2b0;
+  --color-ivory: #faf7f0;
+  --color-stone: #6b6359;
+  --color-line: #e9e3d7;
   --color-danger: #c8102e;
 
-  --font-display: var(--font-montserrat), "Gotham", system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
   --font-sans: var(--font-montserrat), "Gotham", system-ui, sans-serif;
 }
 
@@ -34,11 +36,17 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-rose);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 3px;
 }
 
-/* Headings: Gotham-style weight */
+/* Headings echo the Didone serif of the logo. */
 .font-display {
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* On black, the focus ring switches to bright gold. */
+.bg-ink :focus-visible {
+  outline-color: var(--color-gold);
 }

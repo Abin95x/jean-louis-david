@@ -67,13 +67,6 @@ export const serviceGroups: { title: string; icon: "scissors" | "sparkles"; item
   },
 ];
 
-// verify: price and package are still current
-export const offer = {
-  title: "Hair Cut & Fusio-Dose package",
-  price: "₹3,333",
-  note: "A precision cut with a Fusio-Dose treatment matched to your hair.",
-};
-
 export const reasons = [
   { title: "Senior stylists", body: "Skilled professionals who listen first and then style." },
   { title: "Quality products", body: "Professional-grade products and current techniques." },

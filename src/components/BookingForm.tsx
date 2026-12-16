@@ -23,7 +23,7 @@ function plusDays(iso: string, days: number) {
 
 const fieldBase =
   "w-full rounded-md border bg-paper min-h-12 px-3.5 py-3 text-base text-ink placeholder:text-stone/70 focus:outline-none focus:ring-2";
-const fieldOk = "border-line focus:border-rose focus:ring-rose/20";
+const fieldOk = "border-line focus:border-gold-deep focus:ring-gold/30";
 const fieldBad = "border-danger ring-1 ring-danger focus:border-danger focus:ring-danger/30";
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
@@ -170,10 +170,10 @@ export function BookingForm() {
             className={`flex min-h-12 items-stretch overflow-hidden rounded-md border bg-paper focus-within:ring-2 ${
               errors.phone
                 ? "border-danger ring-1 ring-danger focus-within:ring-danger/30"
-                : "border-line focus-within:border-rose focus-within:ring-rose/20"
+                : "border-line focus-within:border-gold-deep focus-within:ring-gold/30"
             }`}
           >
-            <span aria-hidden="true" className="flex items-center border-r border-line bg-[#faf5f3] px-3.5 text-base text-stone">
+            <span aria-hidden="true" className="flex items-center border-r border-line bg-ivory px-3.5 text-base text-stone">
               +91
             </span>
             <input
@@ -201,7 +201,9 @@ export function BookingForm() {
           {errorText("service")}
         </div>
         <fieldset className="grid gap-3 min-[400px]:grid-cols-2">
-          <legend className={label}>Preferred date and time</legend>
+          <legend className={label}>
+            Preferred date and time <span className="font-normal text-stone">(optional)</span>
+          </legend>
           <div className="min-w-0">
             <label className="sr-only" htmlFor="date">Date</label>
             <input
@@ -231,7 +233,7 @@ export function BookingForm() {
       </div>
 
       {status.state === "error" && (
-        <p role="alert" className="mt-6 rounded-md bg-blush px-4 py-3 text-sm leading-relaxed text-plum">
+        <p role="alert" className="mt-6 rounded-md bg-champagne px-4 py-3 text-sm leading-relaxed text-ink">
           Your request could not be sent. Try again, or{" "}
           <a
             href={whatsappLink("Hello Jean Louis David Thrissur, I'd like to book an appointment.")}
@@ -248,7 +250,7 @@ export function BookingForm() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-6 w-full rounded-md bg-rose px-5 py-3.5 text-base sm:mt-7 font-semibold text-paper transition-colors hover:bg-plum disabled:cursor-wait disabled:opacity-70"
+        className="mt-6 w-full rounded-md bg-ink px-5 py-3.5 text-base sm:mt-7 font-semibold text-gold transition-colors hover:bg-gold hover:text-ink disabled:cursor-wait disabled:opacity-70"
       >
         {sending ? "Sending…" : "Request appointment"}
       </button>
