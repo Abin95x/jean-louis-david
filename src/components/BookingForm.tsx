@@ -23,7 +23,7 @@ function plusDays(iso: string, days: number) {
 
 const fieldBase =
   "w-full rounded-md border bg-paper min-h-12 px-3.5 py-3 text-base text-ink placeholder:text-stone/70 focus:outline-none focus:ring-2";
-const fieldOk = "border-line focus:border-gold-deep focus:ring-gold/30";
+const fieldOk = "border-line focus:border-stone focus:ring-latte/40";
 const fieldBad = "border-danger ring-1 ring-danger focus:border-danger focus:ring-danger/30";
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
@@ -113,7 +113,7 @@ export function BookingForm() {
   if (status.state === "sent") {
     return (
       <div
-        className="flex flex-col justify-center rounded-lg border-t-2 border-gold bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9"
+        className="flex flex-col justify-center rounded-lg border-t-2 border-latte bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9"
         style={{ minHeight: status.height }}
         role="status"
       >
@@ -154,7 +154,7 @@ export function BookingForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="rounded-lg border-t-2 border-gold bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9"
+      className="rounded-lg border-t-2 border-latte bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9"
       aria-labelledby="book-title"
     >
       <h2 id="book-title" className="font-display text-2xl leading-tight sm:text-3xl">
@@ -176,10 +176,10 @@ export function BookingForm() {
             className={`flex min-h-12 items-stretch overflow-hidden rounded-md border bg-paper focus-within:ring-2 ${
               errors.phone
                 ? "border-danger ring-1 ring-danger focus-within:ring-danger/30"
-                : "border-line focus-within:border-gold-deep focus-within:ring-gold/30"
+                : "border-line focus-within:border-stone focus-within:ring-latte/40"
             }`}
           >
-            <span aria-hidden="true" className="flex items-center border-r border-line bg-ivory px-3.5 text-base text-stone">
+            <span aria-hidden="true" className="flex items-center border-r border-line bg-card px-3.5 text-base text-stone">
               +91
             </span>
             <input
@@ -239,7 +239,7 @@ export function BookingForm() {
       </div>
 
       {status.state === "error" && (
-        <p role="alert" className="mt-6 rounded-md bg-champagne px-4 py-3 text-sm leading-relaxed text-ink">
+        <p role="alert" className="mt-6 rounded-md bg-sand px-4 py-3 text-sm leading-relaxed text-ink">
           Your request could not be sent. Try again, or{" "}
           <a
             href={whatsappLink("Hello Jean Louis David Thrissur, I'd like to book an appointment.")}
@@ -256,7 +256,7 @@ export function BookingForm() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-6 w-full rounded-md bg-ink px-5 py-3.5 text-base sm:mt-7 font-semibold text-gold transition-colors hover:bg-gold hover:text-ink disabled:cursor-wait disabled:opacity-70"
+        className="mt-6 w-full rounded-md bg-latte px-5 py-3.5 text-base sm:mt-7 font-semibold text-ink transition-colors hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-70"
       >
         {sending ? "Sending…" : "Request appointment"}
       </button>

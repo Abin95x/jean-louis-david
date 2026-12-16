@@ -16,9 +16,9 @@ const waGeneral = whatsappLink("Hello Jean Louis David Thrissur, I'd like to boo
 
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const btnPrimary =
-  "inline-flex items-center justify-center rounded-md bg-ink px-5 py-3 text-base font-semibold text-gold transition-colors hover:bg-gold hover:text-ink";
+  "inline-flex items-center justify-center rounded-md bg-latte px-5 py-3 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper";
 const btnLight =
-  "inline-flex items-center justify-center rounded-md border border-gold/50 px-5 py-3 text-base font-semibold text-gold transition-colors hover:bg-gold hover:text-ink";
+  "inline-flex items-center justify-center rounded-md border border-paper/60 px-5 py-3 text-base font-semibold text-paper transition-colors hover:bg-paper hover:text-ink";
 
 function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
   return (
@@ -96,7 +96,7 @@ export default function Home() {
         <section className="relative overflow-hidden bg-ink text-paper">
           <div className={`${container} relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:min-h-[calc(100svh-4.5rem-1px)] lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-12`}>
             <div>
-              <p className="text-sm text-gold">Aswini Junction, Thrissur</p>
+              <p className="text-sm text-champagne">Aswini Junction, Thrissur</p>
               <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(2.4rem,9vw,5.75rem)] sm:mt-5 leading-[1.02] tracking-tight">
                 Looking for the best salon in Thrissur?
               </h1>
@@ -118,12 +118,12 @@ export default function Home() {
         </section>
 
         {/* Trust strip */}
-        <section aria-label="Why clients trust us" className="bg-champagne">
+        <section aria-label="Why clients trust us" className="bg-sand">
           <ul className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
             {trust.map((t, i) => (
               <li
                 key={t.title}
-                className={`py-6 pr-3 sm:py-9 sm:pr-4 ${i % 2 === 1 ? "pl-4 sm:pl-6" : ""} ${i > 0 ? "lg:border-l lg:border-champagne-deep lg:pl-6" : ""} ${i % 2 === 1 ? "border-l border-champagne-deep" : ""}`}
+                className={`py-6 pr-3 sm:py-9 sm:pr-4 ${i % 2 === 1 ? "pl-4 sm:pl-6" : ""} ${i > 0 ? "lg:border-l lg:border-sand-deep lg:pl-6" : ""} ${i % 2 === 1 ? "border-l border-sand-deep" : ""}`}
               >
                 <p className="font-display text-lg leading-tight text-ink sm:text-2xl">{t.title}</p>
                 <p className="mt-1.5 text-sm leading-snug text-stone">{t.body}</p>
@@ -137,7 +137,7 @@ export default function Home() {
           <div className={container}>
             <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
               <div>
-                <p className="text-sm font-semibold text-gold-deep">Our signature services</p>
+                <p className="text-sm font-semibold text-stone">Our signature services</p>
                 <h2 className="mt-3 max-w-[16ch] font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
                   Expert care for hair, skin and style
                 </h2>
@@ -150,7 +150,7 @@ export default function Home() {
                   href={waGeneral}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-gold-deep underline-offset-4 hover:underline"
+                  className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-stone underline-offset-4 hover:underline"
                 >
                   <WhatsAppIcon className="size-5" /> Not sure what to book? Ask a stylist
                 </a>
@@ -159,9 +159,9 @@ export default function Home() {
 
             <CardScroller>
               {serviceGroups.map((g) => (
-                <div key={g.title} className="flex w-[85%] shrink-0 snap-start flex-col rounded-lg bg-ivory p-6 sm:w-[70%] sm:p-8 md:w-auto">
-                  <div className="flex items-center gap-4 border-b border-champagne-deep pb-5">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-gold">
+                <div key={g.title} className="flex w-[85%] shrink-0 snap-start flex-col rounded-lg bg-card p-6 sm:w-[70%] sm:p-8 md:w-auto">
+                  <div className="flex items-center gap-4 border-b border-sand-deep pb-5">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-champagne">
                       <ServiceIcon name={g.icon} />
                     </span>
                     <div>
@@ -178,7 +178,7 @@ export default function Home() {
                   </ul>
                   <a
                     href="#book"
-                    className="mt-6 self-start text-sm font-semibold text-ink underline decoration-gold decoration-1 underline-offset-[6px] hover:decoration-ink"
+                    className="mt-6 self-start text-sm font-semibold text-ink underline decoration-latte decoration-1 underline-offset-[6px] hover:decoration-ink"
                   >
                     Book a {g.title === "Hair" ? "hair" : "beauty"} appointment
                   </a>
@@ -189,7 +189,7 @@ export default function Home() {
         </section>
 
         {/* Why choose us */}
-        <section className="border-y border-line bg-ivory py-14 sm:py-20 lg:py-24">
+        <section className="border-y border-line bg-card py-14 sm:py-20 lg:py-24">
           <div className={container}>
             <h2 className="max-w-xl font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
               Why clients choose us
@@ -214,7 +214,7 @@ export default function Home() {
             <ol className="mt-6 grid gap-5 sm:mt-12 sm:gap-10 md:grid-cols-3 md:gap-8">
               {steps.map((s, i) => (
                 <li key={s.title} className="grid grid-cols-[2.25rem_1fr] border-t border-ink pt-4 sm:block sm:pt-6">
-                  <span className="row-span-2 font-display text-4xl leading-none text-gold sm:text-7xl" aria-hidden="true">
+                  <span className="row-span-2 font-display text-4xl leading-none text-stone sm:text-7xl" aria-hidden="true">
                     {i + 1}
                   </span>
                   <h3 className="font-display text-xl leading-tight sm:mt-5 sm:text-3xl">{s.title}</h3>
@@ -226,10 +226,10 @@ export default function Home() {
         </section>
 
         {/* Reviews */}
-        <section id="reviews" className="bg-champagne py-14 sm:py-20 lg:py-28">
+        <section id="reviews" className="bg-sand py-14 sm:py-20 lg:py-28">
           <div className={`${container} grid gap-10 sm:gap-14 lg:grid-cols-[0.8fr_1.2fr]`}>
             <div>
-              <p className="text-sm font-semibold text-gold-deep">Client reviews</p>
+              <p className="text-sm font-semibold text-stone">Client reviews</p>
               <h2 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight text-ink">
                 What our clients say
               </h2>
@@ -250,12 +250,12 @@ export default function Home() {
             <h2 className="max-w-[18ch] font-display text-[clamp(2.25rem,7vw,5rem)] leading-[1.03] tracking-tight">
               Your chair is ready at Aswini Junction
             </h2>
-            <span aria-hidden="true" className="mt-7 h-px w-16 bg-gold/70 sm:mt-9" />
+            <span aria-hidden="true" className="mt-7 h-px w-16 bg-latte/70 sm:mt-9" />
             <p className="mt-7 max-w-[46ch] text-base leading-relaxed text-paper/75 sm:mt-9 sm:text-lg">
               Pick a service and a time that suits you. Our team will contact you to confirm your slot.
             </p>
             <div className="mt-9 flex w-full flex-col gap-3 sm:mt-11 sm:w-auto sm:flex-row">
-              <a href="#book" className="inline-flex items-center justify-center rounded-md bg-gold px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-paper">
+              <a href="#book" className="inline-flex items-center justify-center rounded-md bg-latte px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-paper">
                 Book appointment
               </a>
             </div>
@@ -266,7 +266,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="visit" className="border-t border-gold/25 bg-ink pb-[calc(6rem+env(safe-area-inset-bottom))] pt-14 text-paper sm:pt-16 md:pb-12">
+      <footer id="visit" className="border-t border-latte/25 bg-ink pb-[calc(6rem+env(safe-area-inset-bottom))] pt-14 text-paper sm:pt-16 md:pb-12">
         <div className={`${container} grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.2fr_1fr_1fr_1fr] md:gap-12`}>
           <div className="col-span-2 md:col-span-1">
             <Logo light className="h-12" />
@@ -275,18 +275,18 @@ export default function Home() {
             </p>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <h2 className="text-sm font-semibold text-gold">Visit</h2>
+            <h2 className="text-sm font-semibold text-champagne">Visit</h2>
             <address className="mt-3 text-sm not-italic leading-relaxed text-paper/80">
               {site.address.line1}
               <br />
               {site.address.city}, {site.address.region}
             </address>
-            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-paper underline underline-offset-4 hover:text-gold">
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-paper underline underline-offset-4 hover:text-champagne">
               Get directions
             </a>
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-gold">Hours</h2>
+            <h2 className="text-sm font-semibold text-champagne">Hours</h2>
             <dl className="mt-3 space-y-2 text-sm text-paper/80">
               {site.hours.map((h) => (
                 <div key={h.days}>
@@ -297,14 +297,14 @@ export default function Home() {
             </dl>
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-gold">Contact</h2>
+            <h2 className="text-sm font-semibold text-champagne">Contact</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li><a href={site.phoneHref} className="text-paper/80 hover:text-paper">{site.phoneDisplay}</a></li>
             </ul>
           </div>
         </div>
         <div className={`${container} mt-12 sm:mt-14`}>
-          <div className="relative h-56 overflow-hidden rounded-lg bg-onyx-soft sm:h-72">
+          <div className="relative h-56 overflow-hidden rounded-lg bg-espresso-soft sm:h-72">
             <iframe
               src={site.mapsEmbedUrl}
               title={`Map showing ${site.name} ${site.branch}, ${site.address.line1}`}
@@ -320,8 +320,8 @@ export default function Home() {
               rel="noopener noreferrer"
               className="group absolute inset-0 flex items-end p-4 sm:p-5"
             >
-              <span className="inline-flex items-center gap-2 rounded-md bg-paper px-4 py-2.5 text-sm font-semibold text-ink shadow-lg transition-colors group-hover:bg-gold">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 text-gold-deep" fill="currentColor">
+              <span className="inline-flex items-center gap-2 rounded-md bg-paper px-4 py-2.5 text-sm font-semibold text-ink shadow-lg transition-colors group-hover:bg-sand">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 text-stone" fill="currentColor">
                   <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
                 </svg>
                 Open in Google Maps
@@ -341,7 +341,7 @@ export default function Home() {
         className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <a href={site.phoneHref} className="flex items-center justify-center py-4 text-center text-sm font-semibold text-ink">Call</a>
-        <a href="#book" className="flex items-center justify-center bg-ink py-4 text-center text-sm font-semibold text-gold">Book</a>
+        <a href="#book" className="flex items-center justify-center bg-latte py-4 text-center text-sm font-semibold text-ink">Book</a>
       </nav>
     </>
   );

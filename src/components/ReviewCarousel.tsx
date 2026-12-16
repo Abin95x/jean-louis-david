@@ -10,7 +10,7 @@ function ArrowButton({ direction, onClick }: { direction: "prev" | "next"; onCli
       type="button"
       onClick={onClick}
       aria-label={direction === "prev" ? "Previous review" : "Next review"}
-      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-gold transition-colors hover:bg-gold hover:text-ink"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-champagne transition-colors hover:bg-latte hover:text-ink"
     >
       <svg
         viewBox="0 0 24 24"
@@ -107,7 +107,7 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${reviews.length}`}
-            className="w-full shrink-0 snap-start border-l-2 border-gold pl-5 sm:pl-8"
+            className="w-full shrink-0 snap-start border-l-2 border-latte pl-5 sm:pl-8"
           >
             <blockquote className="font-display text-xl italic leading-snug text-ink sm:text-2xl">
               “{r.text}”
