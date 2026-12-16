@@ -50,3 +50,6 @@ body {
 .bg-ink :focus-visible {
   outline-color: var(--color-gold);
 }
+.bg-ink .bg-paper :focus-visible {
+  outline-color: var(--color-gold-deep);
+}

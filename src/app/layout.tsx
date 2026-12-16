@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Bodoni_Moda, Montserrat } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -7,6 +7,13 @@ import "./globals.css";
 // load the licensed files with next/font/local using the same variable name.
 const montserrat = Montserrat({
   variable: "--font-montserrat",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+// Headings: a Didone serif that echoes the Jean Louis David wordmark.
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
@@ -28,7 +35,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#2e1a24",
+  themeColor: "#000000",
 };
 
 const jsonLd = {
@@ -49,7 +56,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${montserrat.variable} antialiased`}>
+    <html lang="en-IN" className={`${montserrat.variable} ${bodoni.variable} antialiased`}>
       <body className="min-h-dvh">
         {children}
         <script

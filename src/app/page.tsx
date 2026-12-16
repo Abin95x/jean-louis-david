@@ -273,7 +273,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="visit" className="bg-ink pb-[calc(6rem+env(safe-area-inset-bottom))] pt-14 text-paper sm:pt-16 md:pb-12">
+      <footer id="visit" className="border-t border-gold/25 bg-ink pb-[calc(6rem+env(safe-area-inset-bottom))] pt-14 text-paper sm:pt-16 md:pb-12">
         <div className={`${container} grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.2fr_1fr_1fr_1fr] md:gap-12`}>
           <div className="col-span-2 md:col-span-1">
             <Logo light className="h-12" />

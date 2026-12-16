@@ -110,7 +110,7 @@ export function BookingForm() {
 
   if (status.state === "sent") {
     return (
-      <div className="rounded-lg bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(46_26_36/0.6)] sm:p-9" role="status">
+      <div className="rounded-lg border-t-2 border-gold bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9" role="status">
         <h2 className="font-display text-2xl sm:text-3xl">Request received</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-stone">
           Thank you. Our team will contact you on {status.phone} to confirm your slot.
@@ -148,7 +148,7 @@ export function BookingForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="rounded-lg bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(46_26_36/0.6)] sm:p-9"
+      className="rounded-lg border-t-2 border-gold bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9"
       aria-labelledby="book-title"
     >
       <h2 id="book-title" className="font-display text-2xl leading-tight sm:text-3xl">
