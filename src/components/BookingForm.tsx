@@ -27,7 +27,8 @@ const fieldOk = "border-line focus:border-gold-deep focus:ring-gold/30";
 const fieldBad = "border-danger ring-1 ring-danger focus:border-danger focus:ring-danger/30";
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
-type Status = { state: "idle" | "sending" | "error" } | { state: "sent"; phone: string };
+// `height` keeps the confirmation card the same size as the form it replaces, so the hero does not jump.
+type Status = { state: "idle" | "sending" | "error" } | { state: "sent"; phone: string; height: number };
 
 export function BookingForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -99,9 +100,10 @@ export function BookingForm() {
         }
       }
       if (!res.ok) throw new Error(`Booking request failed: ${res.status}`);
+      const height = form.offsetHeight;
       form.reset();
       setErrors({});
-      setStatus({ state: "sent", phone: `+91 ${normalizePhone(v.phone)}` });
+      setStatus({ state: "sent", phone: `+91 ${normalizePhone(v.phone)}`, height });
     } catch (err) {
       console.error(err);
       setStatus({ state: "error" });
@@ -110,7 +112,11 @@ export function BookingForm() {
 
   if (status.state === "sent") {
     return (
-      <div className="rounded-lg border-t-2 border-gold bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9" role="status">
+      <div
+        className="flex flex-col justify-center rounded-lg border-t-2 border-gold bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9"
+        style={{ minHeight: status.height }}
+        role="status"
+      >
         <h2 className="font-display text-2xl sm:text-3xl">Request received</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-stone">
           Thank you. Our team will contact you on {status.phone} to confirm your slot.
@@ -118,7 +124,7 @@ export function BookingForm() {
         <button
           type="button"
           onClick={() => setStatus({ state: "idle" })}
-          className="mt-6 text-sm font-medium text-stone underline underline-offset-4 hover:text-ink"
+          className="mt-6 self-start text-sm font-medium text-stone underline underline-offset-4 hover:text-ink"
         >
           Book another appointment
         </button>

@@ -92,7 +92,7 @@ export default function Home() {
       <main id="top">
         {/* Hero with booking form */}
         <section className="relative overflow-hidden bg-ink text-paper">
-          <div className={`${container} relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-24`}>
+          <div className={`${container} relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:min-h-[calc(100svh-4.5rem-1px)] lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-12`}>
             <div>
               <p className="text-sm text-gold">Aswini Junction, Thrissur</p>
               <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(2.4rem,9vw,5.75rem)] sm:mt-5 leading-[1.02] tracking-tight">
@@ -155,9 +155,9 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-10 grid gap-5 sm:mt-14 md:grid-cols-2 lg:gap-6">
+            <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:mt-14 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6">
               {serviceGroups.map((g) => (
-                <div key={g.title} className="flex flex-col rounded-lg bg-ivory p-6 sm:p-8">
+                <div key={g.title} className="flex w-[85%] shrink-0 snap-start flex-col rounded-lg bg-ivory p-6 sm:w-[70%] sm:p-8 md:w-auto">
                   <div className="flex items-center gap-4 border-b border-champagne-deep pb-5">
                     <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-gold">
                       <ServiceIcon name={g.icon} />
@@ -209,14 +209,14 @@ export default function Home() {
             <h2 className="max-w-xl font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">
               How it works
             </h2>
-            <ol className="mt-8 grid gap-8 sm:mt-12 sm:gap-10 md:grid-cols-3 md:gap-8">
+            <ol className="mt-6 grid gap-5 sm:mt-12 sm:gap-10 md:grid-cols-3 md:gap-8">
               {steps.map((s, i) => (
-                <li key={s.title} className="border-t border-ink pt-5 sm:pt-6">
-                  <span className="font-display text-5xl leading-none text-gold sm:text-7xl" aria-hidden="true">
+                <li key={s.title} className="grid grid-cols-[2.25rem_1fr] border-t border-ink pt-4 sm:block sm:pt-6">
+                  <span className="row-span-2 font-display text-4xl leading-none text-gold sm:text-7xl" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <h3 className="mt-4 font-display text-2xl sm:mt-5 sm:text-3xl">{s.title}</h3>
-                  <p className="mt-2 max-w-[34ch] leading-relaxed text-stone">{s.body}</p>
+                  <h3 className="font-display text-xl leading-tight sm:mt-5 sm:text-3xl">{s.title}</h3>
+                  <p className="mt-1 max-w-[34ch] text-[15px] leading-relaxed text-stone sm:mt-2 sm:text-base">{s.body}</p>
                 </li>
               ))}
             </ol>
