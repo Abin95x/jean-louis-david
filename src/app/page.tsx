@@ -308,7 +308,6 @@ export default function Home() {
             <h2 className="text-sm font-semibold text-gold">Contact</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li><a href={site.phoneHref} className="text-paper/80 hover:text-paper">{site.phoneDisplay}</a></li>
-              <li><a href={waGeneral} target="_blank" rel="noopener noreferrer" className="text-paper/80 hover:text-paper">WhatsApp</a></li>
             </ul>
           </div>
         </div>
