@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BookingForm } from "@/components/BookingForm";
 import { CardScroller } from "@/components/CardScroller";
+import { ReviewCarousel } from "@/components/ReviewCarousel";
 import {
   reasons,
   reviews,
@@ -235,20 +236,11 @@ export default function Home() {
               <p className="mt-6 flex items-baseline gap-3 text-ink sm:mt-8">
                 <span className="font-display text-6xl sm:text-7xl">{site.rating.value}</span>
                 <span className="text-stone">
-                  out of 5, rated by {site.rating.count} clients
+                  out of 5 from {site.rating.count} {site.rating.source} reviews
                 </span>
               </p>
             </div>
-            <div className="grid gap-8 sm:gap-10">
-              {reviews.map((r) => (
-                <figure key={r.name} className="border-l-2 border-gold pl-5 sm:pl-8">
-                  <blockquote className="font-display text-xl italic leading-snug text-ink sm:text-3xl">
-                    “{r.text}”
-                  </blockquote>
-                  <figcaption className="mt-4 text-sm font-semibold text-stone">{r.name}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <ReviewCarousel reviews={reviews} />
           </div>
         </section>
 
