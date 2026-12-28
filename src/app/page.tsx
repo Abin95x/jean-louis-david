@@ -92,6 +92,18 @@ export default function Home() {
       </header>
 
       <main id="top">
+        {/* Campaign banner. The artwork has its own headline, so the wide-screen crop must keep the text and faces in view. */}
+        <Image
+          src="/banner-spring-summer-2026.jpg"
+          alt="Jean Louis David Spring Summer 2026 campaign: three models with a red convertible"
+          width={2479}
+          height={1813}
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="h-auto w-full object-cover object-[50%_24%] lg:aspect-video"
+        />
+
         {/* Hero with booking form */}
         <section className="relative overflow-hidden bg-ink text-paper">
           <div className={`${container} relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:min-h-[calc(100svh-4.5rem-1px)] lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-12`}>
