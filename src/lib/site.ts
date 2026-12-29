@@ -46,25 +46,60 @@ export const trust = [
   { title: "Easy to find", body: "Aswini Junction, Patturaikkal Rd, Thrissur" },
 ];
 
-export const serviceGroups: { title: string; icon: "scissors" | "sparkles"; items: string[] }[] = [
+// Client-supplied copy, received 29 Dec 2026. Keep the wording as sent.
+export const serviceGroups: {
+  title: string;
+  tagline: string;
+  icon: "scissors" | "sparkles";
+  cta: string;
+  items: { title: string; body: string }[];
+}[] = [
   {
     title: "Hair",
+    tagline: "Expertise. Elegance. Exceptional Hair.",
     icon: "scissors",
+    cta: "Book Your Hair Experience",
     items: [
-      "Precision haircuts and styling",
-      "Global colour, highlights and balayage",
-      "Keratin and silk straightening treatments",
-      "Hair spa and repair treatments",
+      {
+        title: "Precision Haircuts & Signature Styling",
+        body: "Expert cuts and personalised styling tailored to your look.",
+      },
+      {
+        title: "Luxury Hair Colour & Creative Techniques",
+        body: "Global colour, bespoke highlights, balayage and dimensional colour.",
+      },
+      {
+        title: "Advanced Hair Transformation Treatments",
+        body: "Keratin, Hair Botox, Collagen Treatment, Nanoplastia, silk smoothening and professional straightening treatments.",
+      },
+      {
+        title: "Premium Hair Spa & Restorative Care",
+        body: "Deep nourishment, scalp therapies and advanced hair repair rituals.",
+      },
     ],
   },
   {
-    title: "Beauty & grooming",
+    title: "Beauty & Grooming",
+    tagline: "Elegance. Expertise. Confidence.",
     icon: "sparkles",
+    cta: "Book Your Beauty Appointment",
     items: [
-      "Facials, D-Tan and skincare treatments",
-      "Makeup for weddings and parties",
-      "Manicure, pedicure and nail art",
-      "Waxing, beard grooming and reflexology",
+      {
+        title: "Advanced Facials & Personalised Skincare",
+        body: "Professional facials, deep cleansing, D-Tan and customised skin treatments.",
+      },
+      {
+        title: "Bridal, Occasion & Professional Makeup",
+        body: "Flawless makeup artistry for weddings, engagements and special occasions.",
+      },
+      {
+        title: "Luxury Hand & Foot Care",
+        body: "Premium manicures, pedicures, nail extensions and creative nail art.",
+      },
+      {
+        title: "Complete Grooming & Body Wellness",
+        body: "Professional waxing, men's beard grooming, relaxing body spa treatments and reflexology.",
+      },
     ],
   },
 ];

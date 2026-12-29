@@ -92,16 +92,16 @@ export default function Home() {
       </header>
 
       <main id="top">
-        {/* Campaign banner. The artwork has its own headline, so the wide-screen crop must keep the text and faces in view. */}
+        {/* Salon photo banner, shown uncropped so both the Nail Bar and Jean Louis David signs stay in view. */}
         <Image
-          src="/banner-spring-summer-2026.jpg"
-          alt="Jean Louis David Spring Summer 2026 campaign: three models with a red convertible"
-          width={2479}
-          height={1813}
+          src="/banner-salon-interior.jpg"
+          alt="Inside Jean Louis David Thrissur: the nail bar and the reception desk with the illuminated logo"
+          width={2560}
+          height={1441}
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          className="h-auto w-full object-cover object-[50%_24%] lg:aspect-video"
+          className="h-auto w-full"
         />
 
         {/* Hero with booking form */}
@@ -178,21 +178,27 @@ export default function Home() {
                     </span>
                     <div>
                       <h3 className="font-display text-2xl leading-tight sm:text-[1.75rem]">{g.title}</h3>
-                      <p className="mt-0.5 text-sm text-stone">{g.items.length} services</p>
+                      <p className="mt-0.5 text-sm text-stone">{g.tagline}</p>
                     </div>
                   </div>
-                  <ul className="flex-1">
-                    {g.items.map((item) => (
-                      <li key={item} className="border-b border-line py-4 text-base leading-snug">
-                        {item}
+                  <ol className="flex-1">
+                    {g.items.map((item, i) => (
+                      <li key={item.title} className="flex gap-4 border-b border-line py-4">
+                        <span aria-hidden="true" className="w-4 shrink-0 font-display text-lg leading-snug text-stone">
+                          {i + 1}
+                        </span>
+                        <div>
+                          <h4 className="text-base font-semibold leading-snug">{item.title}</h4>
+                          <p className="mt-1 text-sm leading-relaxed text-stone">{item.body}</p>
+                        </div>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                   <a
                     href="#book"
                     className="mt-6 self-start text-sm font-semibold text-ink underline decoration-latte decoration-1 underline-offset-[6px] hover:decoration-ink"
                   >
-                    Book a {g.title === "Hair" ? "hair" : "beauty"} appointment
+                    {g.cta}
                   </a>
                 </div>
               ))}
