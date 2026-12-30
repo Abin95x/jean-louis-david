@@ -92,35 +92,35 @@ export default function Home() {
       </header>
 
       <main id="top">
-        {/* Salon photo banner: fills the screen below the header on desktop, cropped from the bottom so both signs stay in view. */}
+        {/* Salon photo banner. Phones: a tall crop on the reception sign, headline below it, fading into the next section.
+            Desktop: fills the screen below the header, cropped from the bottom so both signs stay in view. */}
         <div className="relative">
           <Image
             src="/banner-salon-interior.jpg"
             alt="Inside Jean Louis David Thrissur: the nail bar and the reception desk with the illuminated logo"
             width={2560}
             height={1441}
-            sizes="100vw"
+            sizes="(max-width: 639px) 110vh, 100vw"
             loading="eager"
             fetchPriority="high"
-            className="h-auto max-h-[calc(100svh-4rem-1px)] w-full object-cover object-top sm:max-h-[calc(100svh-4.5rem-1px)] lg:h-[calc(100svh-4.5rem-1px)]"
+            className="h-[62svh] min-h-80 w-full object-cover object-[97%_0%] sm:h-auto sm:min-h-0 sm:object-top sm:max-h-[calc(100svh-4.5rem-1px)] lg:h-[calc(100svh-4.5rem-1px)]"
           />
-          <div className="absolute inset-0 flex items-center justify-center bg-ink/65 px-5">
-            <p className="text-center font-display text-[clamp(2.5rem,10vw,11rem)] leading-none text-paper">
-              {site.name}
-            </p>
+          <div className="absolute inset-0 flex items-end justify-center bg-linear-to-b from-ink/35 via-ink/65 via-55% to-ink px-5 pb-8 sm:items-center sm:bg-ink/65 sm:bg-none sm:pb-0">
+            <h1 className="max-w-[14ch] text-center font-display text-[clamp(2.5rem,12vw,3.75rem)] sm:text-[clamp(3.5rem,7.5vw,8rem)] leading-[1.02] tracking-tight text-paper">
+              Looking for the best salon in Thrissur?
+            </h1>
           </div>
         </div>
 
-        {/* Hero with booking form */}
+        {/* Introduction with booking form */}
         <section className="relative overflow-hidden bg-ink text-paper">
-          <div className={`${container} relative grid gap-10 py-12 sm:gap-12 sm:py-16 lg:min-h-[calc(100svh-4.5rem-1px)] lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-12`}>
+          <div className={`${container} relative grid grid-cols-1 gap-10 pb-12 pt-6 sm:gap-12 sm:py-16 lg:min-h-[calc(100svh-4.5rem-1px)] lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-12`}>
             <div>
               <p className="text-sm text-champagne">Aswini Junction, Thrissur</p>
-              <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(2.4rem,9vw,5.75rem)] sm:mt-5 leading-[1.02] tracking-tight">
-                Looking for the best salon in Thrissur?
-              </h1>
-              <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-paper/75 sm:mt-7 sm:text-lg">
+              <h2 className="mt-3 max-w-[30ch] text-pretty font-display text-2xl leading-[1.2] sm:mt-5 sm:max-w-[22ch] sm:text-[clamp(2rem,4.5vw,3.75rem)] sm:leading-[1.08] sm:tracking-tight">
                 Expert stylists, premium products and a Paris-inspired experience at Aswini Junction.
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-paper/75 sm:mt-7 sm:text-lg">
                 Book your slot today.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">

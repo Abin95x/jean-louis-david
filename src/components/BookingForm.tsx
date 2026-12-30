@@ -164,7 +164,7 @@ export function BookingForm() {
         Share your details and our team will confirm your slot. Fields marked * are required.
       </p>
 
-      <div className="mt-6 grid gap-4">
+      <div className="mt-6 grid grid-cols-1 gap-4">
         <div>
           <label htmlFor="name" className={label}>Full name *</label>
           <input {...a11y("name")} required autoComplete="name" maxLength={60} className={cls("name")} />
@@ -206,7 +206,7 @@ export function BookingForm() {
           </select>
           {errorText("service")}
         </div>
-        <fieldset className="grid gap-3 min-[400px]:grid-cols-2">
+        <fieldset className="grid min-w-0 grid-cols-1 gap-3 min-[400px]:grid-cols-2">
           <legend className={label}>
             Preferred date and time <span className="font-normal text-stone">(optional)</span>
           </legend>
