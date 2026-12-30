@@ -99,27 +99,29 @@ export default function Home() {
       </header>
 
       <main id="top">
-        {/* Salon photo banner. Phones: fills the screen between the header and the action bar, headline and intro
-            over it at the top left, cropped between the two signs so no lettering sits behind the text.
+        {/* Salon photo banner. Phones: cropped so the lit reception sign sits on the right, headline in the narrow
+            column to its left, intro lower left.
             Larger screens: headline centred over the dimmed photo, cropped from the bottom so both signs stay in view. */}
-        <div className="relative bg-ink text-paper max-sm:h-[calc(100svh-7.375rem-env(safe-area-inset-bottom))] max-sm:min-h-[32rem]">
+        <div className="relative bg-ink text-paper max-sm:min-h-[62svh]">
           <Image
             src="/banner-salon-interior.jpg"
             alt="Inside Jean Louis David Thrissur: the nail bar and the reception desk with the illuminated logo"
             width={2560}
             height={1441}
-            sizes="(max-width: 639px) 160vh, 100vw"
+            sizes="(max-width: 639px) 110vh, 100vw"
             loading="eager"
             fetchPriority="high"
-            className="w-full object-cover max-sm:absolute max-sm:inset-0 max-sm:h-full max-sm:object-[55%_0%] sm:h-auto sm:object-top sm:max-h-[calc(100svh-4.5rem-1px)] lg:h-[calc(100svh-4.5rem-1px)]"
+            className="w-full object-cover max-sm:absolute max-sm:inset-0 max-sm:h-full max-sm:object-[74%_0%] sm:h-auto sm:object-top sm:max-h-[calc(100svh-4.5rem-1px)] lg:h-[calc(100svh-4.5rem-1px)]"
           />
-          <div className="absolute inset-0 px-5 pt-8 max-sm:bg-linear-to-b max-sm:from-ink/80 max-sm:via-ink/80 max-sm:via-45% max-sm:to-ink/30 sm:flex sm:items-center sm:justify-center sm:bg-ink/65 sm:pt-0">
-            <h1 className="max-w-[14ch] font-display text-[clamp(2.5rem,12vw,3.75rem)] leading-[1.02] tracking-tight sm:text-center sm:text-[clamp(3.5rem,7.5vw,8rem)]">
+          {/* Fades the bottom of the photo into the espresso section below. */}
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-b from-transparent to-ink" />
+          <div className="relative min-h-[inherit] px-5 pb-10 pt-[7svh] max-sm:bg-linear-to-r max-sm:from-ink/85 max-sm:via-ink/70 max-sm:to-ink/30 sm:absolute sm:inset-0 sm:min-h-0 sm:flex sm:items-center sm:justify-center sm:bg-ink/65 sm:py-0">
+            <h1 className="max-w-[56vw] font-display text-[clamp(1.75rem,9vw,3.25rem)] leading-[1.04] sm:max-w-[14ch] sm:leading-[1.02] tracking-tight sm:text-center sm:text-[clamp(3.5rem,7.5vw,8rem)]">
               Looking for the best salon in Thrissur?
             </h1>
-            <div className="mt-4 sm:hidden">
+            <div className="mt-[6svh] max-w-[17rem] sm:hidden">
               <p className="text-sm text-champagne">{intro.place}</p>
-              <p className="mt-1.5 max-w-[44ch] text-sm leading-relaxed text-paper/90">
+              <p className="mt-1.5 text-sm leading-relaxed text-paper/90">
                 {intro.lead} {intro.action}
               </p>
             </div>
