@@ -116,8 +116,11 @@ export default function Home() {
           {/* Fades the bottom of the photo into the espresso section below. */}
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-b from-transparent to-ink" />
           <div className="relative min-h-[inherit] px-5 pb-10 pt-[7svh] max-sm:bg-linear-to-r max-sm:from-ink/85 max-sm:via-ink/70 max-sm:to-ink/30 sm:absolute sm:inset-0 sm:min-h-0 sm:flex sm:items-center sm:justify-center sm:bg-ink/65 sm:py-0">
-            <h1 className="max-w-[56vw] font-display text-[clamp(1.75rem,9vw,3.25rem)] leading-[1.04] sm:max-w-[14ch] sm:leading-[1.02] tracking-tight sm:text-center sm:text-[clamp(3.5rem,7.5vw,8rem)]">
-              Looking for the best salon in Thrissur?
+            <h1 className="font-display text-[clamp(1.6rem,8.8vw,3.25rem)] max-sm:whitespace-nowrap leading-[1.04] sm:max-w-[14ch] sm:leading-[1.02] tracking-tight sm:text-center sm:text-[clamp(3.5rem,7.5vw,8rem)]">
+              {/* Three fixed lines on phones, so the text stays clear of the sign. */}
+              Looking for <br className="sm:hidden" />
+              the best salon <br className="sm:hidden" />
+              in Thrissur?
             </h1>
             <div className="mt-[6svh] max-w-[17rem] sm:hidden">
               <p className="text-sm text-champagne">{intro.place}</p>
