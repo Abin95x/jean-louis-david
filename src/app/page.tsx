@@ -92,17 +92,24 @@ export default function Home() {
       </header>
 
       <main id="top">
-        {/* Salon photo banner, shown uncropped so both the Nail Bar and Jean Louis David signs stay in view. */}
-        <Image
-          src="/banner-salon-interior.jpg"
-          alt="Inside Jean Louis David Thrissur: the nail bar and the reception desk with the illuminated logo"
-          width={2560}
-          height={1441}
-          sizes="100vw"
-          loading="eager"
-          fetchPriority="high"
-          className="h-auto w-full"
-        />
+        {/* Salon photo banner: fills the screen below the header on desktop, cropped from the bottom so both signs stay in view. */}
+        <div className="relative">
+          <Image
+            src="/banner-salon-interior.jpg"
+            alt="Inside Jean Louis David Thrissur: the nail bar and the reception desk with the illuminated logo"
+            width={2560}
+            height={1441}
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="h-auto max-h-[calc(100svh-4rem-1px)] w-full object-cover object-top sm:max-h-[calc(100svh-4.5rem-1px)] lg:h-[calc(100svh-4.5rem-1px)]"
+          />
+          <div className="absolute inset-0 flex items-center justify-center bg-ink/65 px-5">
+            <p className="text-center font-display text-[clamp(2.5rem,10vw,11rem)] leading-none text-paper">
+              {site.name}
+            </p>
+          </div>
+        </div>
 
         {/* Hero with booking form */}
         <section className="relative overflow-hidden bg-ink text-paper">
