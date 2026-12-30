@@ -56,7 +56,12 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${montserrat.variable} ${bodoni.variable} antialiased`}>
+    // data-scroll-behavior: page changes jump to the top at once; only in-page links scroll smoothly.
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${montserrat.variable} ${bodoni.variable} antialiased`}
+    >
       <body className="min-h-dvh">
         {children}
         <script

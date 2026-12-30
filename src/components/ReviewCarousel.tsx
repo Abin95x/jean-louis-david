@@ -117,7 +117,7 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
         ))}
       </div>
 
-      <div className="mt-8 flex items-center gap-4 pl-5 sm:pl-8">
+      <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 pl-5 sm:pl-8">
         <ArrowButton direction="prev" onClick={() => go((index - 1 + reviews.length) % reviews.length)} />
         <div className="flex items-center gap-1">
           {reviews.map((r, i) => (

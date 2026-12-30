@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BookingForm } from "@/components/BookingForm";
 import { CardScroller } from "@/components/CardScroller";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
@@ -13,6 +14,12 @@ import {
 } from "@/lib/site";
 
 const waGeneral = whatsappLink("Hello Jean Louis David Thrissur, I'd like to book an appointment.");
+
+const intro = {
+  place: "Aswini Junction, Thrissur",
+  lead: "Expert stylists, premium products and a Paris-inspired experience at Aswini Junction.",
+  action: "Book your slot today.",
+};
 
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const btnPrimary =
@@ -92,23 +99,29 @@ export default function Home() {
       </header>
 
       <main id="top">
-        {/* Salon photo banner. Phones: a tall crop on the reception sign, headline below it, fading into the next section.
-            Desktop: fills the screen below the header, cropped from the bottom so both signs stay in view. */}
-        <div className="relative">
+        {/* Salon photo banner. Phones: the whole photo, undimmed, with the headline and intro below it.
+            Larger screens: headline centred over the dimmed photo, cropped from the bottom so both signs stay in view. */}
+        <div className="relative bg-ink text-paper">
           <Image
             src="/banner-salon-interior.jpg"
             alt="Inside Jean Louis David Thrissur: the nail bar and the reception desk with the illuminated logo"
             width={2560}
             height={1441}
-            sizes="(max-width: 639px) 110vh, 100vw"
+            sizes="100vw"
             loading="eager"
             fetchPriority="high"
-            className="h-[62svh] min-h-80 w-full object-cover object-[97%_0%] sm:h-auto sm:min-h-0 sm:object-top sm:max-h-[calc(100svh-4.5rem-1px)] lg:h-[calc(100svh-4.5rem-1px)]"
+            className="h-auto w-full object-cover object-top sm:max-h-[calc(100svh-4.5rem-1px)] lg:h-[calc(100svh-4.5rem-1px)]"
           />
-          <div className="absolute inset-0 flex items-end justify-center bg-linear-to-b from-ink/35 via-ink/65 via-55% to-ink px-5 pb-8 sm:items-center sm:bg-ink/65 sm:bg-none sm:pb-0">
-            <h1 className="max-w-[14ch] text-center font-display text-[clamp(2.5rem,12vw,3.75rem)] sm:text-[clamp(3.5rem,7.5vw,8rem)] leading-[1.02] tracking-tight text-paper">
+          <div className="px-5 pt-8 sm:absolute sm:inset-0 sm:flex sm:items-center sm:justify-center sm:bg-ink/65 sm:pt-0">
+            <h1 className="max-w-[14ch] font-display text-[clamp(2.5rem,12vw,3.75rem)] leading-[1.02] tracking-tight sm:text-center sm:text-[clamp(3.5rem,7.5vw,8rem)]">
               Looking for the best salon in Thrissur?
             </h1>
+            <div className="mt-4 sm:hidden">
+              <p className="text-sm text-champagne">{intro.place}</p>
+              <p className="mt-1.5 max-w-[44ch] text-sm leading-relaxed text-paper/80">
+                {intro.lead} {intro.action}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -116,14 +129,15 @@ export default function Home() {
         <section className="relative overflow-hidden bg-ink text-paper">
           <div className={`${container} relative grid grid-cols-1 gap-10 pb-12 pt-6 sm:gap-12 sm:py-16 lg:min-h-[calc(100svh-4.5rem-1px)] lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-12`}>
             <div>
-              <p className="text-sm text-champagne">Aswini Junction, Thrissur</p>
-              <h2 className="mt-3 max-w-[30ch] text-pretty font-display text-2xl leading-[1.2] sm:mt-5 sm:max-w-[22ch] sm:text-[clamp(2rem,4.5vw,3.75rem)] sm:leading-[1.08] sm:tracking-tight">
-                Expert stylists, premium products and a Paris-inspired experience at Aswini Junction.
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-paper/75 sm:mt-7 sm:text-lg">
-                Book your slot today.
-              </p>
-              <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+              {/* On phones this copy sits under the headline in the banner. */}
+              <div className="hidden sm:block">
+                <p className="text-sm text-champagne">{intro.place}</p>
+                <h2 className="mt-5 max-w-[22ch] text-pretty font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.08] tracking-tight">
+                  {intro.lead}
+                </h2>
+                <p className="mt-7 text-lg leading-relaxed text-paper/75">{intro.action}</p>
+              </div>
+              <div className="flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
                 <a href={site.phoneHref} className={btnLight}>Call {site.phoneDisplay}</a>
               </div>
               <p className="mt-6 text-sm text-paper/60 sm:mt-8">
@@ -355,9 +369,14 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <p className={`${container} mt-12 text-xs text-paper/45 sm:mt-14`}>
-          © {site.name} {site.branch}. All rights reserved.
-        </p>
+        <div className={`${container} mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 text-xs sm:mt-14`}>
+          <p className="text-paper/45">
+            © {site.name} {site.branch}. All rights reserved.
+          </p>
+          <Link href="/privacy" className="text-paper/80 underline underline-offset-4 hover:text-paper">
+            Privacy policy
+          </Link>
+        </div>
       </footer>
 
       {/* Mobile action bar */}

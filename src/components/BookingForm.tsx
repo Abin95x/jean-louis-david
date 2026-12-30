@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ChangeEvent, type FocusEvent, type SubmitEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition, type ChangeEvent, type FocusEvent, type SubmitEvent } from "react";
 import {
   bookingFields,
   isoDateInIndia,
@@ -27,11 +28,12 @@ const fieldOk = "border-line focus:border-stone focus:ring-latte/40";
 const fieldBad = "border-danger ring-1 ring-danger focus:border-danger focus:ring-danger/30";
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
-// `height` keeps the confirmation card the same size as the form it replaces, so the hero does not jump.
-type Status = { state: "idle" | "sending" | "error" } | { state: "sent"; phone: string; height: number };
+type Status = "idle" | "sending" | "error";
 
 export function BookingForm() {
-  const [status, setStatus] = useState<Status>({ state: "idle" });
+  const [status, setStatus] = useState<Status>("idle");
+  const [leaving, startLeaving] = useTransition();
+  const router = useRouter();
   const [errors, setErrors] = useState<BookingErrors>({});
 
   function values(form: HTMLFormElement) {
@@ -88,51 +90,31 @@ export function BookingForm() {
 
     const data = new FormData(form);
     data.set("phone", `+91 ${normalizePhone(v.phone)}`);
-    setStatus({ state: "sending" });
+    setStatus("sending");
+    router.prefetch("/thank-you");
     try {
       const res = await fetch("/api/booking", { method: "POST", body: data });
       if (res.status === 400) {
         const body = (await res.json().catch(() => null)) as { errors?: BookingErrors } | null;
         if (body?.errors && Object.keys(body.errors).length) {
           setErrors(body.errors);
-          setStatus({ state: "idle" });
+          setStatus("idle");
           return;
         }
       }
       if (!res.ok) throw new Error(`Booking request failed: ${res.status}`);
-      const height = form.offsetHeight;
+      // Next.js keeps this page's state after navigating away, so clear the form for the next visit.
       form.reset();
       setErrors({});
-      setStatus({ state: "sent", phone: `+91 ${normalizePhone(v.phone)}`, height });
+      setStatus("idle");
+      startLeaving(() => router.push("/thank-you"));
     } catch (err) {
       console.error(err);
-      setStatus({ state: "error" });
+      setStatus("error");
     }
   }
 
-  if (status.state === "sent") {
-    return (
-      <div
-        className="flex flex-col justify-center rounded-lg border-t-2 border-latte bg-paper p-5 text-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.8)] sm:p-9"
-        style={{ minHeight: status.height }}
-        role="status"
-      >
-        <h2 className="font-display text-2xl sm:text-3xl">Request received</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-stone">
-          Thank you. Our team will contact you on {status.phone} to confirm your slot.
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus({ state: "idle" })}
-          className="mt-6 self-start text-sm font-medium text-stone underline underline-offset-4 hover:text-ink"
-        >
-          Book another appointment
-        </button>
-      </div>
-    );
-  }
-
-  const sending = status.state === "sending";
+  const sending = status === "sending" || leaving;
 
   const cls = (name: BookingField, extra = "") => `${fieldBase} ${errors[name] ? fieldBad : fieldOk} ${extra}`;
   const a11y = (name: BookingField) => ({
@@ -238,7 +220,7 @@ export function BookingForm() {
         </fieldset>
       </div>
 
-      {status.state === "error" && (
+      {status === "error" && (
         <p role="alert" className="mt-6 rounded-md bg-sand px-4 py-3 text-sm leading-relaxed text-ink">
           Your request could not be sent. Try again, or{" "}
           <a
@@ -261,7 +243,12 @@ export function BookingForm() {
         {sending ? "Sending…" : "Request appointment"}
       </button>
       <p className="mt-3 text-xs leading-relaxed text-stone">
-        We only use your details to confirm this booking.
+        We only use your details to confirm this booking. See our{" "}
+        {/* New tab, so a half-filled form is not lost. */}
+        <a href="/privacy" target="_blank" className="font-medium underline underline-offset-2 hover:text-ink">
+          privacy policy<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        .
       </p>
     </form>
   );
