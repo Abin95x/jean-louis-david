@@ -171,9 +171,8 @@ export function BookingForm() {
               inputMode="numeric"
               autoComplete="tel-national"
               pattern="[0-9]*"
-              placeholder="98765 43210"
               style={{ outline: "none" }} // the wrapper shows the focus ring
-              className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-base text-ink placeholder:text-stone/70"
+              className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-base text-ink"
             />
           </div>
           {errorText("phone")}
