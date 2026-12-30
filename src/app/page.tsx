@@ -124,7 +124,7 @@ export default function Home() {
             </h1>
             <div className="mt-[5.5svh] max-w-[15rem] sm:hidden">
               <p className="text-sm text-champagne">{intro.place}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-paper/90">
+              <p className="mt-1.5 text-balance text-sm leading-relaxed text-paper/90">
                 {intro.lead} {intro.action}
               </p>
             </div>
