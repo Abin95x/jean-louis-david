@@ -16,9 +16,6 @@ export const site = {
   },
   // Full Google Maps link to the salon's listing (by its place CID). Short maps.app.goo.gl links can time out.
   mapsUrl: "https://www.google.com/maps?cid=5613558695293218204",
-  // Preview shown on the page; clicking it opens mapsUrl.
-  mapsEmbedUrl:
-    "https://www.google.com/maps?q=Jean+Louis+David,+Aswini+Junction,+Patturaikkal+Road,+Thrissur&z=16&output=embed",
   hours: [
     { days: "Monday to Thursday", time: "10 AM – 9 PM" },
     { days: "Friday to Sunday", time: "10 AM – 9:30 PM" },

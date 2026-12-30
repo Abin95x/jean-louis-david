@@ -92,7 +92,7 @@ export default function Home() {
             <a href="#reviews" className="hidden text-sm font-medium text-stone hover:text-ink md:inline">Reviews</a>
             <a href="#visit" className="hidden text-sm font-medium text-stone hover:text-ink md:inline">Visit us</a>
             <a href="#book" className={`${btnPrimary} px-4 py-2 text-sm sm:py-2.5`}>
-              Book<span className="hidden sm:inline">&nbsp;appointment</span>
+              Book<span className="sm:hidden">&nbsp;now</span><span className="hidden sm:inline">&nbsp;appointment</span>
             </a>
           </nav>
         </div>
@@ -115,14 +115,14 @@ export default function Home() {
           />
           {/* Fades the bottom of the photo into the espresso section below. */}
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-b from-transparent to-ink" />
-          <div className="relative min-h-[inherit] px-5 pb-10 pt-[16svh] max-sm:bg-linear-to-r max-sm:from-ink/85 max-sm:via-ink/70 max-sm:to-ink/30 sm:absolute sm:inset-0 sm:min-h-0 sm:flex sm:items-center sm:justify-center sm:bg-ink/65 sm:py-0">
+          <div className="relative min-h-[inherit] px-5 pb-10 pt-[19svh] max-sm:bg-linear-to-r max-sm:from-ink/85 max-sm:via-ink/70 max-sm:to-ink/30 sm:absolute sm:inset-0 sm:min-h-0 sm:flex sm:items-center sm:justify-center sm:bg-ink/65 sm:py-0">
             <h1 className="font-display text-[clamp(1.6rem,8.8vw,3.25rem)] max-sm:whitespace-nowrap leading-[1.04] sm:max-w-[14ch] sm:leading-[1.02] tracking-tight sm:text-center sm:text-[clamp(3.5rem,7.5vw,8rem)]">
               {/* Three fixed lines on phones, so the text stays clear of the sign. */}
               Looking for <br className="sm:hidden" />
               the best salon <br className="sm:hidden" />
               in Thrissur?
             </h1>
-            <div className="mt-[5.5svh] max-w-[15rem] sm:hidden">
+            <div className="mt-[2.5svh] max-w-[15rem] sm:hidden">
               <p className="text-sm text-champagne">{intro.place}</p>
               <p className="mt-1.5 text-balance text-sm leading-relaxed text-paper/90">
                 {intro.lead} {intro.action}
@@ -348,33 +348,6 @@ export default function Home() {
             </ul>
           </div>
         </div>
-        <div className={`${container} mt-12 sm:mt-14`}>
-          <div className="relative h-56 overflow-hidden rounded-lg bg-espresso-soft sm:h-72">
-            <iframe
-              src={site.mapsEmbedUrl}
-              title={`Map showing ${site.name} ${site.branch}, ${site.address.line1}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              tabIndex={-1}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 size-full border-0"
-            />
-            <a
-              href={site.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group absolute inset-0 flex items-end p-4 sm:p-5"
-            >
-              <span className="inline-flex items-center gap-2 rounded-md bg-paper px-4 py-2.5 text-sm font-semibold text-ink shadow-lg transition-colors group-hover:bg-sand">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 text-stone" fill="currentColor">
-                  <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
-                </svg>
-                Open in Google Maps
-                <span className="sr-only">(opens in a new tab)</span>
-              </span>
-            </a>
-          </div>
-        </div>
         <div className={`${container} mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 text-xs sm:mt-14`}>
           <p className="text-paper/45">
             © {site.name} {site.branch}. All rights reserved.
@@ -390,8 +363,8 @@ export default function Home() {
         aria-label="Quick actions"
         className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <a href={site.phoneHref} className="flex items-center justify-center py-4 text-center text-sm font-semibold text-ink">Call</a>
-        <a href="#book" className="flex items-center justify-center bg-latte py-4 text-center text-sm font-semibold text-ink">Book</a>
+        <a href={site.phoneHref} className="flex items-center justify-center py-4 text-center text-sm font-semibold text-ink">Call now</a>
+        <a href="#book" className="flex items-center justify-center bg-latte py-4 text-center text-sm font-semibold text-ink">Book now</a>
       </nav>
     </>
   );

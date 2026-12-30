@@ -90,8 +90,7 @@ export default function PrivacyPage() {
         <Section title="Cookies and other services">
           <p>We do not set cookies on this website or use analytics or advertising trackers.</p>
           <p>
-            Our home page shows a Google map. When it loads, Google receives your IP address and browser details
-            and may set its own cookies. Links to Google Maps and WhatsApp open those services. The{" "}
+            Links to Google Maps and WhatsApp open those services, which may set their own cookies. The{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={link}>
               Google privacy policy
             </a>{" "}
