@@ -102,7 +102,7 @@ export const serviceGroups: {
 ];
 
 export const reasons = [
-  { title: "Senior stylists", body: "Skilled professionals who listen first and then style." },
+  { title: "Well-experienced stylists", body: "Skilled professionals who listen first and then style." },
   { title: "Quality products", body: "Professional-grade products and current techniques." },
   { title: "Complete salon", body: "Hair, skin, nails and makeup under one roof." },
   { title: "Convenient hours", body: "Open daily, 10 AM to 9 PM (9:30 PM Friday to Sunday)." },
